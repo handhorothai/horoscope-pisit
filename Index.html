@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ดูดวงเลข 7 ตัว 4 ฐาน โดยอาจารย์พิสิษฐ์ | คัมภีร์มหาสัตตเลข</title>
+    
+    <!-- Google Fonts: Prompt, Sarabun, Charmonman -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Charmonman:wght@700&family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- PDF.js for reading คัมภีร์มหาสัตตเลข.pdf -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    
+    <!-- Marked.js for clean Markdown formatting -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sarabun', 'sans-serif'],
+                        display: ['Prompt', 'sans-serif'],
+                        thai: ['Charmonman', 'cursive'],
+                    },
+                    colors: {
+                        mystic: {
+                            950: '#0d0717',
+                            900: '#160d26',
+                            800: '#23143d',
+                            700: '#341e59',
+                            600: '#4a2b7d',
+                        },
+                        gold: {
+                            300: '#fce39c',
+                            400: '#f5cf6b',
+                            500: '#d4af37',
+                            600: '#b08d22',
+                            700: '#856812',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0d0717;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(74, 43, 125, 0.28) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(212, 175, 55, 0.14) 0%, transparent 45%);
+            color: #f3f0f8;
+            min-height: 100vh;
+        }
+
+        .gold-border {
+            border: 1px solid rgba(212, 175, 55, 0.35);
+        }
+
+        .gold-glow {
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.15);
+        }
+
+        .glass-card {
+            background: rgba(22, 13, 38, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #fce39c 0%, #d4af37 50%, #f5cf6b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-btn {
+            background: linear-gradient(135deg, #e5c158 0%, #c59b27 100%);
+            color: #160d26;
+            transition: all 0.25s ease;
+        }
+        .gold-btn:hover {
+            background: linear-gradient(135deg, #f5cf6b 0%, #d4af37 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #160d26;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4a2b7d;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+
+        /* Astrology Grid Styling */
+        .astro-cell {
+            transition: all 0.2s ease;
+        }
+        .astro-cell:hover {
+            background-color: rgba(212, 175, 55, 0.15);
+            transform: scale(1.02);
+        }
+
+        /* Markdown Content Styling */
+        .prose-thai h3 {
+            font-family: 'Prompt', sans-serif;
+            color: #f5cf6b;
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .prose-thai p {
+            margin-bottom: 0.75rem;
+            line-height: 1.75;
+            color: #e6e0f0;
+        }
+        .prose-thai ul {
+            list-style-type: disc;
+            padding-left: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        .prose-thai li {
+            margin-bottom: 0.35rem;
+            line-height: 1.65;
+        }
+        .prose-thai strong {
+            color: #fce39c;
+            font-weight: 600;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .glass-card {
+                background: white !important;
+                border: 1px solid #ccc !important;
+                box-shadow: none !important;
+                color: black !important;
+            }
+            .gold-gradient-text {
+                -webkit-text-fill-color: #7c5800 !important;
+                color: #7c5800 !important;
+            }
+            .prose-thai p, .prose-thai li {
+                color: #111 !important;
+            }
+            .prose-thai h3, .prose-thai strong {
+                color: #5c4000 !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-mystic-950">
+
+    <!-- Toast Notification Container (Replaces alert()) -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Header Section -->
+    <header class="border-b border-gold-500/30 bg-mystic-900/90 backdrop-blur-md sticky top-0 z-30 no-print">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-gradient-to-br from-gold-400 to-gold-700 flex items-center justify-center text-mystic-950 shadow-lg shrink-0">
+                    <i class="fa-solid fa-dharmachakra text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-display text-lg sm:text-xl font-bold gold-gradient-text tracking-wide">
+                        พยากรณ์เลข ๗ ตัว ๔ ฐาน
+                    </h1>
+                    <p class="text-xs sm:text-sm text-gold-300/80 font-display">
+                        โดย อาจารย์พิสิษฐ์ • ตำรับคัมภีร์มหาสัตตเลข
+                    </p>
+                </div>
+            </div>
+
+            <!-- Action Toolbar -->
+            <div class="flex items-center gap-2 flex-wrap justify-center">
+                <button type="button" onclick="toggleScriptureModal()" class="px-3 py-1.5 rounded-xl bg-mystic-800 hover:bg-mystic-700 border border-gold-500/40 text-xs sm:text-sm text-gold-300 flex items-center gap-2 transition">
+                    <i class="fa-solid fa-book-journal-whills text-gold-400"></i>
+                    <span>ฐานข้อมูลคัมภีร์</span>
+                    <span id="scripture-badge" class="w-2 h-2 rounded-full bg-emerald-400" title="พร้อมใช้งาน"></span>
+                </button>
+                <button type="button" id="btn-print" onclick="window.print()" class="hidden px-3 py-1.5 rounded-xl bg-mystic-800 hover:bg-mystic-700 border border-gold-500/40 text-xs sm:text-sm text-gold-300 flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-print"></i>
+                    <span>พิมพ์ / PDF</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 py-6 sm:py-8 space-y-8">
+
+        <!-- Section 1: Input Form & Scripture Database Status -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 no-print">
+            
+            <!-- Left Column: Classic-Inspired Astrology Form (7 cols) -->
+            <section class="lg:col-span-7 glass-card rounded-2xl p-5 sm:p-7 gold-glow">
+                <div class="flex items-center justify-between border-b border-gold-500/25 pb-3.5 mb-5">
+                    <h2 class="font-display text-lg sm:text-xl font-semibold text-gold-400 flex items-center gap-2">
+                        <i class="fa-solid fa-scroll"></i>
+                        <span>:: โปรแกรมเลข ๗ ตัว ๔ ฐาน ::</span>
+                    </h2>
+                    <span class="text-xs px-2.5 py-1 rounded-full bg-mystic-800 text-gold-300 border border-gold-500/30">
+                        ตำรับอาจารย์พิสิษฐ์
+                    </span>
+                </div>
+
+                <form id="astro-form" class="space-y-5" onsubmit="handleFormSubmit(event)">
+                    <!-- ชื่อ-สกุล -->
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:items-center">
+                        <label for="fullName" class="sm:col-span-3 font-display text-sm sm:text-base text-gold-200 font-medium">
+                            ชื่อ-สกุล <span class="text-rose-400">*</span>
+                        </label>
+                        <div class="sm:col-span-9">
+                            <input type="text" id="fullName" required placeholder="กรอกชื่อ และ นามสกุล ของเจ้าชะตา"
+                                class="w-full px-4 py-2.5 rounded-xl bg-mystic-950/90 border border-gold-500/40 text-white placeholder-purple-300/40 focus:outline-none focus:border-gold-400 focus:ring-1 focus:ring-gold-400 transition">
+                        </div>
+                    </div>
+
+                    <!-- เพศ -->
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:items-center">
+                        <label class="sm:col-span-3 font-display text-sm sm:text-base text-gold-200 font-medium">
+                            เพศ
+                        </label>
+                        <div class="sm:col-span-9 flex items-center gap-6">
+                            <label class="inline-flex items-center gap-2.5 cursor-pointer p-2 rounded-xl hover:bg-mystic-800/60 transition">
+                                <input type="radio" name="gender" value="ชาย" checked class="w-4 h-4 accent-gold-500 cursor-pointer">
+                                <span class="text-base text-white"><i class="fa-solid fa-mars text-sky-400 mr-1"></i> ชาย</span>
+                            </label>
+                            <label class="inline-flex items-center gap-2.5 cursor-pointer p-2 rounded-xl hover:bg-mystic-800/60 transition">
+                                <input type="radio" name="gender" value="หญิง" class="w-4 h-4 accent-gold-500 cursor-pointer">
+                                <span class="text-base text-white"><i class="fa-solid fa-venus text-pink-400 mr-1"></i> หญิง</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- วันเกิด และ เวลาเกิด -->
+                    <div class="bg-mystic-950/60 rounded-xl p-4 border border-gold-500/20 space-y-4">
+                        <div class="flex items-center gap-2 text-gold-400 font-display font-semibold text-base">
+                            <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+                            <span>วันเดือนปี และ เวลาเกิด</span>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+                            <div>
+                                <label for="birthDay" class="block text-xs sm:text-sm text-purple-200/80 mb-1">วันที่</label>
+                                <select id="birthDay" class="w-full px-3 py-2.5 rounded-xl bg-mystic-900 border border-gold-500/40 text-white focus:outline-none focus:border-gold-400"></select>
+                            </div>
+                            <div>
+                                <label for="birthMonth" class="block text-xs sm:text-sm text-purple-200/80 mb-1">เดือน</label>
+                                <select id="birthMonth" class="w-full px-3 py-2.5 rounded-xl bg-mystic-900 border border-gold-500/40 text-white focus:outline-none focus:border-gold-400"></select>
+                            </div>
+                            <div>
+                                <label for="birthYear" class="block text-xs sm:text-sm text-purple-200/80 mb-1">ปี พ.ศ.</label>
+                                <input type="number" id="birthYear" value="2535" min="2400" max="2650" required
+                                    class="w-full px-3 py-2.5 rounded-xl bg-mystic-900 border border-gold-500/40 text-white focus:outline-none focus:border-gold-400">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4 items-end">
+                            <div>
+                                <label for="birthHour" class="block text-xs sm:text-sm text-purple-200/80 mb-1">นาฬิกา</label>
+                                <select id="birthHour" class="w-full px-3 py-2.5 rounded-xl bg-mystic-900 border border-gold-500/40 text-white focus:outline-none focus:border-gold-400"></select>
+                            </div>
+                            <div>
+                                <label for="birthMinute" class="block text-xs sm:text-sm text-purple-200/80 mb-1">นาที</label>
+                                <select id="birthMinute" class="w-full px-3 py-2.5 rounded-xl bg-mystic-900 border border-gold-500/40 text-white focus:outline-none focus:border-gold-400"></select>
+                            </div>
+                            <div class="col-span-2 sm:col-span-1 text-xs text-gold-300/80 flex items-center gap-1.5 py-2">
+                                <i class="fa-regular fa-clock text-gold-400"></i>
+                                <span>เวลาเกิดตามสูติบัตร</span>
+                            </div>
+                        </div>
+
+                        <!-- ป้ายแจ้งเตือนหลักโหราศาสตร์ไทย 06:00 น. -->
+                        <div class="flex items-start gap-2.5 p-3 rounded-xl bg-amber-500/10 border border-amber-400/30 text-amber-200 text-xs sm:text-sm leading-relaxed">
+                            <i class="fa-solid fa-circle-info text-amber-400 mt-0.5 shrink-0"></i>
+                            <span>
+                                <strong>หลักเกณฑ์โหราศาสตร์ไทย:</strong> หากเกิดช่วงเวลา <strong>00:00 - 05:59 น.</strong> ระบบจะตัดเป็นวันก่อนหน้าตามเกณฑ์ย่ำรุ่ง 06:00 น. ให้อัตโนมัติ (หากไม่ทราบเวลาเกิด ให้เลือก "---")
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- วันจร -->
+                    <div class="bg-mystic-950/60 rounded-xl p-4 border border-gold-500/20 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2 text-gold-400 font-display font-semibold text-base">
+                                <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+                                <span>วันจร (สำหรับทำนายดวงจรในรอบ 1 ปี)</span>
+                            </div>
+                            <button type="button" onclick="setTodayTransit()" class="text-xs text-gold-300 hover:text-gold-200 underline">
+                                ใช้วันปัจจุบัน
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+                            <div>
+                                <label for="transitDay" class="block text-xs sm:text-sm text-purple-200/80 mb-1">วันที่</label>
+                                <select id="transitDay" class="w-full px-3 py-2.5 rounded-xl bg-mystic-900 border border-gold-500/40 text-white focus:outline-none focus:border-gold-400"></select>
+                            </div>
+                            <div>
+                                <label for="transitMonth" class="block text-xs sm:text-sm text-purple-200/80 mb-1">เดือน</label>
+                                <select id="transitMonth" class="w-full px-3 py-2.5 rounded-xl bg-mystic-900 border border-gold-500/40 text-white focus:outline-none focus:border-gold-400"></select>
+                            </div>
+                            <div>
+                                <label for="transitYear" class="block text-xs sm:text-sm text-purple-200/80 mb-1">ปี พ.ศ.</label>
+                                <input type="number" id="transitYear" value="2569" min="2400" max="2650" required
+                                    class="w-full px-3 py-2.5 rounded-xl bg-mystic-900 border border-gold-500/40 text-white focus:outline-none focus:border-gold-400">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ปุ่มกด OK ! และ Cancel -->
+                    <div class="flex flex-col sm:flex-row items-center gap-3 pt-2">
+                        <button type="submit" id="btn-submit" class="w-full sm:flex-1 py-3 px-6 rounded-xl gold-btn font-display font-bold text-base sm:text-lg shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>ผูกดวงและทำนาย (OK !)</span>
+                        </button>
+                        <button type="button" onclick="resetForm()" class="w-full sm:w-auto py-3 px-6 rounded-xl bg-mystic-800 hover:bg-mystic-700 text-purple-200 border border-purple-500/30 font-display font-medium text-base transition flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            <span>ล้างข้อมูล (Cancel)</span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Right Column: คัมภีร์มหาสัตตเลข.pdf Knowledge Base Manager (5 cols) -->
+            <aside class="lg:col-span-5 glass-card rounded-2xl p-5 sm:p-7 flex flex-col justify-between space-y-5">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between border-b border-gold-500/25 pb-3.5">
+                        <h2 class="font-display text-lg font-semibold text-gold-400 flex items-center gap-2">
+                            <i class="fa-solid fa-book-open-reader"></i>
+                            <span>ฐานข้อมูลคัมภีร์มหาสัตตเลข</span>
+                        </h2>
+                        <span id="kb-status-pill" class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-medium">
+                            พร้อมใช้งาน (ฉบับมาตรฐาน)
+                        </span>
+                    </div>
+
+                    <p class="text-sm text-purple-200/90 leading-relaxed">
+                        ระบบได้บรรจุหลักพยากรณ์ <strong>คัมภีร์มหาสัตตเลข เลข ๗ ตัว ๔ ฐาน และหลักทักษา ของอาจารย์พิสิษฐ์</strong> ไว้เป็นค่าเริ่มต้นแล้ว หรือท่านสามารถอัปโหลดไฟล์ <code class="text-gold-300 bg-mystic-950 px-1.5 py-0.5 rounded">คัมภีร์มหาสัตตเลข.pdf</code> ต้นฉบับเพื่อใช้อ้างอิงเพิ่มเติมได้ทันที
+                    </p>
+
+                    <!-- PDF Upload Dropzone -->
+                    <div id="pdf-dropzone" class="border-2 border-dashed border-gold-500/40 hover:border-gold-400 rounded-2xl p-5 text-center bg-mystic-950/50 transition cursor-pointer group" onclick="document.getElementById('pdf-file-input').click()">
+                        <input type="file" id="pdf-file-input" accept=".pdf" class="hidden" onchange="handlePdfUpload(event)">
+                        <div class="w-12 h-12 rounded-full bg-mystic-800 group-hover:bg-gold-500/20 text-gold-400 flex items-center justify-center mx-auto mb-3 transition">
+                            <i class="fa-solid fa-file-pdf text-2xl"></i>
+                        </div>
+                        <p class="font-display text-sm font-medium text-gold-300 group-hover:text-gold-200">
+                            คลิกเพื่ออัปโหลดไฟล์ "คัมภีร์มหาสัตตเลข.pdf"
+                        </p>
+                        <p class="text-xs text-purple-300/60 mt-1">
+                            ระบบจะสกัดข้อความและบันทึกไว้ในเบราว์เซอร์อัตโนมัติ
+                        </p>
+                    </div>
+
+                    <!-- Progress Bar for PDF Extraction -->
+                    <div id="pdf-progress-container" class="hidden space-y-1.5">
+                        <div class="flex justify-between text-xs text-gold-300">
+                            <span id="pdf-progress-text">กำลังอ่านคัมภีร์...</span>
+                            <span id="pdf-progress-percent">0%</span>
+                        </div>
+                        <div class="w-full h-2 bg-mystic-950 rounded-full overflow-hidden">
+                            <div id="pdf-progress-bar" class="h-full bg-gradient-to-r from-gold-600 to-gold-400 transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Loaded PDF Info Box -->
+                    <div id="pdf-info-box" class="hidden p-3.5 rounded-xl bg-emerald-950/40 border border-emerald-500/30 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 overflow-hidden">
+                            <i class="fa-solid fa-circle-check text-emerald-400 text-lg shrink-0"></i>
+                            <div class="truncate">
+                                <p id="pdf-filename" class="text-sm font-medium text-emerald-200 truncate">คัมภีร์มหาสัตตเลข.pdf</p>
+                                <p id="pdf-stats" class="text-xs text-emerald-300/70">โหลดข้อมูลสำเร็จ</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="clearCustomPdf()" class="text-xs px-2.5 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 shrink-0 transition" title="ลบไฟล์ที่อัปโหลดและกลับไปใช้ค่าเริ่มต้น">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Highlight Features List -->
+                <div class="bg-mystic-950/70 rounded-xl p-4 border border-gold-500/20 space-y-2">
+                    <h3 class="font-display text-xs font-semibold uppercase tracking-wider text-gold-400">
+                        ขอบเขตการพยากรณ์ครบวงจร
+                    </h3>
+                    <div class="grid grid-cols-2 gap-2 text-xs text-purple-200/90">
+                        <div class="flex items-center gap-1.5"><i class="fa-solid fa-star text-gold-400 text-[10px]"></i> พื้นฐานดวง / อุปนิสัย</div>
+                        <div class="flex items-center gap-1.5"><i class="fa-solid fa-star text-gold-400 text-[10px]"></i> การงาน / อาชีพที่ถูกโฉลก</div>
+                        <div class="flex items-center gap-1.5"><i class="fa-solid fa-star text-gold-400 text-[10px]"></i> การเงิน / ทรัพย์สิน</div>
+                        <div class="flex items-center gap-1.5"><i class="fa-solid fa-star text-gold-400 text-[10px]"></i> ความรัก / ครอบครัว</div>
+                        <div class="flex items-center gap-1.5"><i class="fa-solid fa-star text-gold-400 text-[10px]"></i> โชคลาภ / ลาภลอย</div>
+                        <div class="flex items-center gap-1.5"><i class="fa-solid fa-star text-gold-400 text-[10px]"></i> สุขภาพ / ข้อควรระวัง</div>
+                        <div class="flex items-center gap-1.5"><i class="fa-solid fa-star text-gold-400 text-[10px]"></i> ทักษาเดิม - ทักษาจร</div>
+                        <div class="flex items-center gap-1.5"><i class="fa-solid fa-star text-gold-400 text-[10px]"></i> ดวงจรในรอบ 1 ปี</div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Section 2: Calculation Result & Astrology Chart (Hidden until calculated) -->
+        <div id="result-section" class="hidden space-y-8">
+            
+            <!-- Client Summary Banner -->
+            <div class="glass-card rounded-2xl p-5 sm:p-6 gold-glow border-l-4 border-l-gold-400">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-display uppercase tracking-widest text-gold-400">บันทึกดวงชะตา</span>
+                        <h2 id="res-name" class="font-display text-2xl sm:text-3xl font-bold text-white mt-0.5">
+                            คุณ...
+                        </h2>
+                        <p id="res-birth-info" class="text-sm sm:text-base text-purple-200 mt-1">
+                            เกิดวัน...
+                        </p>
+                        <p id="res-cutoff-note" class="hidden text-xs text-amber-300 mt-1 flex items-center gap-1.5">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                            <span></span>
+                        </p>
+                    </div>
+                    <div class="bg-mystic-950/80 rounded-xl p-3.5 border border-gold-500/30 flex flex-wrap gap-4 sm:gap-6">
+                        <div>
+                            <span class="block text-xs text-purple-300/70">รหัสเลข ๗ ตัว</span>
+                            <span id="res-code" class="font-display text-xl font-bold text-gold-400 tracking-widest">- - -</span>
+                        </div>
+                        <div class="border-l border-gold-500/20 pl-4">
+                            <span class="block text-xs text-purple-300/70">อายุย่าง ณ วันจร</span>
+                            <span id="res-age" class="font-display text-xl font-bold text-emerald-400">- ปี</span>
+                        </div>
+                        <div class="border-l border-gold-500/20 pl-4">
+                            <span class="block text-xs text-purple-300/70">วันจรพยากรณ์</span>
+                            <span id="res-transit-date" class="font-display text-sm font-medium text-gold-200 mt-1 block">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7-Number 4-Base Chart & Taksha Table -->
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+                
+                <!-- 7-Number 4-Base Table (8 cols) -->
+                <div class="xl:col-span-8 glass-card rounded-2xl p-5 sm:p-6 overflow-hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <h3 class="font-display text-lg sm:text-xl font-semibold text-gold-400 flex items-center gap-2">
+                            <i class="fa-solid fa-table-cells"></i>
+                            <span>ผังเลข ๗ ตัว ๔ ฐาน (๒๑ ภพ)</span>
+                        </h3>
+                        <span class="text-xs text-purple-300/80">
+                            <i class="fa-solid fa-circle text-[8px] text-emerald-400 mr-1"></i>ศรีจร 
+                            <i class="fa-solid fa-circle text-[8px] text-rose-400 ml-2 mr-1"></i>กาลกิณีจร
+                        </span>
+                    </div>
+
+                    <div class="overflow-x-auto pb-2">
+                        <table class="w-full min-w-[620px] border-collapse text-center">
+                            <thead>
+                                <tr class="bg-mystic-950/90 text-gold-300 font-display text-xs sm:text-sm border-b border-gold-500/40">
+                                    <th class="py-2.5 px-2 text-left pl-3 w-36">ฐาน / ภพ</th>
+                                    <th class="py-2.5 px-1">เสาที่ ๑</th>
+                                    <th class="py-2.5 px-1">เสาที่ ๒</th>
+                                    <th class="py-2.5 px-1">เสาที่ ๓</th>
+                                    <th class="py-2.5 px-1">เสาที่ ๔</th>
+                                    <th class="py-2.5 px-1">เสาที่ ๕</th>
+                                    <th class="py-2.5 px-1">เสาที่ ๖</th>
+                                    <th class="py-2.5 px-1">เสาที่ ๗</th>
+                                </tr>
+                            </thead>
+                            <tbody id="chart-table-body" class="divide-y divide-gold-500/20">
+                                <!-- Populated via JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Taksha Table (4 cols) -->
+                <div class="xl:col-span-4 glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-display text-lg sm:text-xl font-semibold text-gold-400 flex items-center gap-2 mb-4">
+                            <i class="fa-solid fa-compass"></i>
+                            <span>ตารางทักษาเดิม - ทักษาจร</span>
+                        </h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full border-collapse text-sm">
+                                <thead>
+                                    <tr class="bg-mystic-950/90 text-gold-300 font-display text-xs border-b border-gold-500/40">
+                                        <th class="py-2 px-3 text-left">ภูมิทักษา</th>
+                                        <th class="py-2 px-2 text-center">ทักษาเดิม</th>
+                                        <th class="py-2 px-2 text-center">ทักษาจร</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="taksha-table-body" class="divide-y divide-gold-500/15">
+                                    <!-- Populated via JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-gold-500/20 text-xs text-purple-300/80 space-y-1">
+                        <p><strong class="text-gold-300">ทักษาเดิม:</strong> นับตามวันเกิดทางโหราศาสตร์ไทย</p>
+                        <p><strong class="text-gold-300">ทักษาจร:</strong> นับเวียนตามอายุย่าง ณ วันจรที่กำหนด</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: AI Deep Prediction (8 Categories by Ajarn Pisit) -->
+            <section class="glass-card rounded-2xl p-5 sm:p-7 gold-glow space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gold-500/30 pb-4">
+                    <div>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold gold-gradient-text flex items-center gap-2.5">
+                            <i class="fa-solid fa-sparkles text-gold-400"></i>
+                            <span>คำพยากรณ์เจาะลึก ๘ หมวดหมู่ โดยอาจารย์พิสิษฐ์</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm text-purple-200/80 mt-1">
+                            วิเคราะห์ตามหลักคัมภีร์มหาสัตตเลข เลข ๗ ตัว ๔ ฐาน ประกอบทักษาเดิม-ทักษาจร
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2 no-print">
+                        <button type="button" onclick="copyAllPredictions()" class="px-3.5 py-2 rounded-xl bg-mystic-800 hover:bg-mystic-700 text-gold-300 border border-gold-500/40 text-xs sm:text-sm flex items-center gap-2 transition">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>คัดลอกคำทำนายทั้งหมด</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loading State for AI Prediction -->
+                <div id="ai-loading" class="py-12 text-center space-y-4">
+                    <div class="relative w-16 h-16 mx-auto">
+                        <div class="absolute inset-0 rounded-full border-4 border-gold-500/20"></div>
+                        <div class="absolute inset-0 rounded-full border-4 border-t-gold-400 animate-spin"></div>
+                        <i class="fa-solid fa-om text-gold-400 text-xl absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></i>
+                    </div>
+                    <div>
+                        <p class="font-display text-lg font-medium text-gold-300">อาจารย์พิสิษฐ์กำลังตรวจดวงชะตาจากคัมภีร์มหาสัตตเลข...</p>
+                        <p class="text-sm text-purple-300/70 mt-1">กำลังวิเคราะห์ฐานเลขทั้ง ๔ ฐาน และภูมิทักษาจร โปรดรอสักครู่</p>
+                    </div>
+                </div>
+
+                <!-- Prediction Content Container (8 Cards/Tabs) -->
+                <div id="prediction-content" class="hidden space-y-6">
+                    <!-- Category Quick Navigation Pills -->
+                    <div class="flex flex-wrap gap-2 no-print" id="category-pills">
+                        <button type="button" onclick="filterCategory('all')" data-cat="all" class="cat-pill active px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-display font-medium bg-gold-500 text-mystic-950 transition">
+                            ทั้งหมด (๘ หมวด)
+                        </button>
+                        <button type="button" onclick="filterCategory('personality')" data-cat="personality" class="cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-display font-medium bg-mystic-800 text-gold-200 hover:bg-mystic-700 border border-gold-500/30 transition">
+                            ๑. พื้นฐานดวง/อุปนิสัย
+                        </button>
+                        <button type="button" onclick="filterCategory('career')" data-cat="career" class="cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-display font-medium bg-mystic-800 text-gold-200 hover:bg-mystic-700 border border-gold-500/30 transition">
+                            ๒. การงาน/อาชีพ
+                        </button>
+                        <button type="button" onclick="filterCategory('finance')" data-cat="finance" class="cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-display font-medium bg-mystic-800 text-gold-200 hover:bg-mystic-700 border border-gold-500/30 transition">
+                            ๓. การเงิน/ทรัพย์สิน
+                        </button>
+                        <button type="button" onclick="filterCategory('love')" data-cat="love" class="cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-display font-medium bg-mystic-800 text-gold-200 hover:bg-mystic-700 border border-gold-500/30 transition">
+                            ๔. ความรัก/ครอบครัว
+                        </button>
+                        <button type="button" onclick="filterCategory('luck')" data-cat="luck" class="cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-display font-medium bg-mystic-800 text-gold-200 hover:bg-mystic-700 border border-gold-500/30 transition">
+                            ๕. โชคลาภ/ลาภลอย
+                        </button>
+                        <button type="button" onclick="filterCategory('health')" data-cat="health" class="cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-display font-medium bg-mystic-800 text-gold-200 hover:bg-mystic-700 border border-gold-500/30 transition">
+                            ๖. สุขภาพ/ข้อควรระวัง
+                        </button>
+                        <button type="button" onclick="filterCategory('taksha')" data-cat="taksha" class="cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-display font-medium bg-mystic-800 text-gold-200 hover:bg-mystic-700 border border-gold-500/30 transition">
+                            ๗. วิเคราะห์หลักทักษา
+                        </button>
+                        <button type="button" onclick="filterCategory('transit')" data-cat="transit" class="cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-display font-medium bg-mystic-800 text-gold-200 hover:bg-mystic-700 border border-gold-500/30 transition">
+                            ๘. ดวงจรในรอบ ๑ ปี
+                        </button>
+                    </div>
+
+                    <!-- Cards Grid -->
+                    <div id="prediction-cards" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- Populated dynamically with the 8 prediction cards -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Interactive Customer Q&A with Ajarn Pisit -->
+            <section class="glass-card rounded-2xl p-5 sm:p-7 gold-glow space-y-5">
+                <div class="border-b border-gold-500/30 pb-4">
+                    <h2 class="font-display text-xl sm:text-2xl font-bold gold-gradient-text flex items-center gap-2.5">
+                        <i class="fa-solid fa-comments text-gold-400"></i>
+                        <span>ถาม-ตอบเจาะลึกดวงชะตากับอาจารย์พิสิษฐ์</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-purple-200/80 mt-1">
+                        พิมพ์คำถามที่ท่านสงสัย อาจารย์จะเปิดผังเลข ๗ ตัว ๔ ฐาน ทักษา และคัมภีร์มหาสัตตเลขของท่านเพื่อตอบคำถามโดยตรง
+                    </p>
+                </div>
+
+                <!-- Sample Questions Suggestions -->
+                <div class="space-y-2 no-print">
+                    <span class="text-xs text-gold-300/80 font-display">ตัวอย่างคำถามยอดนิยม (คลิกเพื่อเลือก):</span>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="fillSampleQuestion('ปีนี้มีเกณฑ์เปลี่ยนงานหรือเลื่อนตำแหน่งไหมครับ/คะ ควรทำอย่างไรให้การงานรุ่งเรือง?')" class="text-xs px-3 py-1.5 rounded-xl bg-mystic-800/90 hover:bg-mystic-700 text-purple-200 border border-gold-500/25 transition text-left">
+                            "ปีนี้มีเกณฑ์เปลี่ยนงานหรือเลื่อนตำแหน่งไหม?"
+                        </button>
+                        <button type="button" onclick="fillSampleQuestion('คนรักที่คบอยู่หรือคนที่กำลังจะเข้ามา มีลักษณะอย่างไร และใช่คู่แท้ตามดวงไหม?')" class="text-xs px-3 py-1.5 rounded-xl bg-mystic-800/90 hover:bg-mystic-700 text-purple-200 border border-gold-500/25 transition text-left">
+                            "ความรักและคู่ครองตามพื้นดวงเป็นอย่างไร?"
+                        </button>
+                        <button type="button" onclick="fillSampleQuestion('ช่วงเดือนไหนของปีจรนี้มีเกณฑ์ได้เงินก้อนหรือมีโชคลาภ และควรระวังเรื่องการเงินด้านใด?')" class="text-xs px-3 py-1.5 rounded-xl bg-mystic-800/90 hover:bg-mystic-700 text-purple-200 border border-gold-500/25 transition text-left">
+                            "ช่วงไหนมีเกณฑ์ได้เงินก้อนหรือโชคลาภ?"
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chat / Q&A History Container -->
+                <div id="qa-history" class="space-y-4 max-h-[550px] overflow-y-auto pr-1">
+                    <div class="p-4 rounded-xl bg-mystic-950/70 border border-gold-500/20 text-sm text-purple-200/90 flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-full bg-gold-500/20 border border-gold-400/50 flex items-center justify-center text-gold-400 shrink-0 mt-0.5">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <div>
+                            <p class="font-display font-semibold text-gold-300">อาจารย์พิสิษฐ์</p>
+                            <p class="mt-1 leading-relaxed">
+                                เจริญสุขสวัสดีครับ หากมีข้อสงสัยเฉพาะเจาะจงเรื่องการงาน การเงิน ความรัก การลงทุน หรือการตัดสินใจสำคัญในรอบปีนี้ สามารถพิมพ์ถามอาจารย์ไว้ด้านล่างได้เลยครับ อาจารย์จะตรวจดูจากฐานเลขและทักษาของท่านให้ครับ
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question Input Form -->
+                <form id="qa-form" onsubmit="handleQuestionSubmit(event)" class="flex flex-col sm:flex-row gap-3 pt-2 no-print">
+                    <input type="text" id="customer-question" required placeholder="พิมพ์คำถามของท่านที่นี่... (เช่น ปีนี้เหมาะจะลงทุนทำธุรกิจส่วนตัวไหม?)"
+                        class="flex-1 px-4 py-3 rounded-xl bg-mystic-950/90 border border-gold-500/40 text-white placeholder-purple-300/40 focus:outline-none focus:border-gold-400 focus:ring-1 focus:ring-gold-400">
+                    <button type="submit" id="btn-ask" class="px-6 py-3 rounded-xl gold-btn font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2 shrink-0 cursor-pointer">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>ส่งคำถาม</span>
+                    </button>
+                </form>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gold-500/25 bg-mystic-950/90 py-6 mt-12 text-center text-xs sm:text-sm text-purple-300/70">
+        <div class="max-w-6xl mx-auto px-4 space-y-1.5">
+            <p class="font-display text-gold-300/90 font-medium">
+                © อาจารย์พิสิษฐ์ - ระบบพยากรณ์เลข 7 ตัว 4 ฐาน คัมภีร์มหาสัตตเลข
+            </p>
+            <p class="text-xs text-purple-300/50">
+                คำพยากรณ์เป็นแนวทางในการดำเนินชีวิตตามหลักโหราศาสตร์ไทย โปรดใช้วิจารณญาณและหมั่นสร้างกุศลกรรมเป็นเกราะคุ้มครองดวงชะตา
+            </p>
+        </div>
+    </footer>
+
+    <!-- Modal for Viewing/Managing Scripture Database -->
+    <div id="scripture-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="glass-card rounded-2xl max-w-2xl w-full p-6 space-y-4 border border-gold-400/50 shadow-2xl max-h-[85vh] flex flex-col">
+            <div class="flex items-center justify-between border-b border-gold-500/30 pb-3">
+                <h3 class="font-display text-lg font-bold text-gold-400 flex items-center gap-2">
+                    <i class="fa-solid fa-book-bookmark"></i>
+                    <span>คลังข้อมูลคัมภีร์มหาสัตตเลข (อาจารย์พิสิษฐ์)</span>
+                </h3>
+                <button type="button" onclick="toggleScriptureModal()" class="w-8 h-8 rounded-full bg-mystic-800 hover:bg-mystic-700 text-gold-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <div class="text-xs sm:text-sm text-purple-200 space-y-2">
+                <p>สถานะปัจจุบัน: <strong id="modal-kb-status" class="text-emerald-400">ใช้งานฐานความรู้หลักของอาจารย์พิสิษฐ์ (ฉบับฝังในระบบ)</strong></p>
+                <p class="text-xs text-purple-300/70">ตัวอย่างเนื้อหาคัมภีร์ที่ระบบใช้ในการอ้างอิงออกคำทำนายและตอบคำถามลูกค้า:</p>
+            </div>
+
+            <div class="flex-1 overflow-y-auto bg-mystic-950/90 rounded-xl p-4 border border-gold-500/20 text-xs text-purple-200/90 font-mono whitespace-pre-wrap leading-relaxed" id="modal-kb-preview">
+            </div>
+
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="document.getElementById('pdf-file-input').click()" class="px-4 py-2 rounded-xl bg-mystic-800 hover:bg-mystic-700 text-gold-300 border border-gold-500/40 text-xs sm:text-sm">
+                    <i class="fa-solid fa-upload mr-1"></i> อัปโหลดไฟล์ PDF ใหม่
+                </button>
+                <button type="button" onclick="toggleScriptureModal()" class="px-5 py-2 rounded-xl gold-btn font-display font-semibold text-xs sm:text-sm">
+                    ปิดหน้าต่าง
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================================
+        // 1. CONFIGURATION & BUILT-IN KNOWLEDGE BASE (คัมภีร์มหาสัตตเลข อาจารย์พิสิษฐ์)
+        // ============================================================================
+        const apiKey = ""; // Canvas runtime automatically injects API key
+        const GEMINI_MODEL = "gemini-3-flash-preview";
+
+        // Configure PDF.js worker
+        if (typeof pdfjsLib !== 'undefined') {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        }
+
+        // Built-in core knowledge of คัมภีร์มหาสัตตเลข เลข 7 ตัว 4 ฐาน & ทักษา โดยอาจารย์พิสิษฐ์
+        const DEFAULT_SCRIPTURE_KNOWLEDGE = `
+=== คัมภีร์มหาสัตตเลข ตำรับอาจารย์พิสิษฐ์ (เลข ๗ ตัว ๔ ฐาน และหลักทักษา) ===
+
+[หมวดที่ ๑: ความหมายของดวงดาวทั้ง ๗ ในเลข ๗ ตัว]
+- เลข ๑ (ดาวอาทิตย์): ธาตุไฟ เกียรติยศ ศักดิ์ศรี ความเป็นผู้นำ ความทะเยอทะยาน ใจร้อน รักศักดิ์ศรี ชื่อเสียง ราชการ ตำแหน่งหน้าที่
+- เลข ๒ (ดาวจันทร์): ธาตุดิน (อ่อน) ความอ่อนโยน เมตตา เสน่ห์ การบริการ การเงินหมุนเวียน จิตใจอ่อนไหว ลังเล ความรัก ครอบครัว เพศหญิง
+- เลข ๓ (ดาวอังคาร): ธาตุลม กล้าหาญ ขยันขันแข็ง นักสู้ ว่องไว ใจร้อน อุบัติเหตุ การผ่าตัด การแข่งขัน ช่าง วิศวะ ทหาร ตำรวจ
+- เลข ๔ (ดาวพุธ): ธาตุน้ำ การเจรจา สติปัญญา ไหวพริบ การค้าขาย เอกสาร สัญญา การสื่อสาร การเดินทางใกล้ ปรับตัวเก่ง
+- เลข ๕ (ดาวพฤหัสบดี): ธาตุดิน (แข็ง) คุณธรรม สติปัญญา ผู้ใหญ่เมตตา ครูอาจารย์ กฎหมาย ความยุติธรรม ความสำเร็จ ความสุขุมรอบคอบ
+- เลข ๖ (ดาวศุกร์): ธาตุน้ำ ความรัก ศิลปะ ความสวยงาม โภคทรัพย์ การเงิน ความสุขสบาย เสน่ห์ ดนตรี บันเทิง ความหรูหรา
+- เลข ๗ (ดาวเสาร์): ธาตุไฟ (สุมขอน) ความอดทน หนักแน่น วิตกกังวล ความล่าช้า อสังหาริมทรัพย์ ที่ดิน เกษตรกรรม งานหนัก ความรับผิดชอบสูง
+
+[หมวดที่ ๒: ความหมายของ ๒๑ ภพ ใน ๓ ฐานบน และ ฐานที่ ๔ (ฐานรองรับ)]
+- ฐานที่ ๑ (ฐานวันเกิด - สิ่งติดตัวแต่กำเนิด):
+  1. อัตตะ: ตัวตน จิตใจ นิสัยที่แท้จริง ความคิดอ่าน
+  2. หินะ: ความเสื่อม อุปสรรค ความเหน็ดเหนื่อย จุดอ่อนของชีวิต
+  3. ธานัง: ทรัพย์สิน การเงิน รายได้ ฐานะความเป็นอยู่
+  4. ปิตา: บิดา ผู้ใหญ่เพศชาย เจ้านาย ผู้บังคับบัญชา
+  5. มาตา: มารดา ผู้ใหญ่เพศหญิง ผู้ให้การอุปถัมภ์
+  6. โภคา: ที่ดิน บ้านเรือน ทรัพย์สมบัติถาวร ความอุดมสมบูรณ์
+  7. มัชฌิมา: ความเป็นกลาง จุดสมดุล การเดินทาง พาหนะ ความพอดี
+
+- ฐานที่ ๒ (ฐานเดือนเกิด - สิ่งแวดล้อมและวิถีชีวิต):
+  8. ตนุ: ร่างกาย บุคลิกภาพภายนอก การแสดงออก
+  9. กดุมภะ: การหาเงิน กระเป๋าเงิน สภาพคล่องทางการเงิน
+  10. สหัชชะ: เพื่อนฝูง พี่น้อง สังคม การติดต่อเจรจา
+  11. พันธุ: ครอบครัว ญาติพี่น้อง บ้านเกิด หลักฐาน
+  12. ปุตตะ: บุตรหลาน บริวาร ลูกน้อง การเริ่มต้นสิ่งใหม่ โปรเจกต์ใหม่
+  13. อริ: ศัตรู คู่แข่ง อุปสรรค ปัญหาสุขภาพ หนี้สิน
+  14. ปัตนิ: คู่ครอง คนรัก หุ้นส่วน คู่สัญญา
+
+- ฐานที่ ๓ (ฐานปีนักษัตรเกิด - ผลลัพธ์และบั้นปลาย):
+  15. มรณะ: การพลัดพราก การสูญเสีย การเปลี่ยนแปลงโยกย้าย ต่างประเทศ โรคภัย
+  16. สุภะ: ความเจริญก้าวหน้า ความดีงาม ผู้ใหญ่สนับสนุน ชื่อเสียง ความสำเร็จ
+  17. กัมมะ: อาชีพการงาน ภาระหน้าที่ การกระทำ
+  18. ลาภะ: โชคลาภ ผลประโยชน์ รายได้พิเศษ ความสำเร็จที่ได้มาโดยง่าย
+  19. พยายะ: ความเจ็บป่วย เรื่องปิดบังซ่อนเร้น ความเสียหาย การถูกเบียดเบียน
+  20. ทาสา: ความเหน็ดเหนื่อย ภาระรับผิดชอบ การทำงานหนักเพื่อผู้อื่น (ฝ่ายชาย/ทั่วไป)
+  21. ทาสี: ความผูกพัน ภาระหน้าที่ การเสียสละ การรับใช้ (ฝ่ายหญิง/ละเอียดอ่อน)
+
+- ฐานที่ ๔ (ฐานบวก / ฐานกำลังพระเคราะห์ - ผลรวมเสาที่ ๑ ถึง ๗):
+  เป็นฐานตัดสินความมั่นคงของแต่ละเสา (ตั้งแต่กำลัง ๓ ถึง ๒๑):
+  - กำลัง ๓, ๔, ๕: ฐานกำลังน้อย ต้องพึ่งพาตนเองมาก เหนื่อยก่อนสบายทีหลัง
+  - กำลัง ๖ (กำลังอาทิตย์), ๗, ๘ (กำลังอังคาร), ๙ (กำลังเกตุ - แคล้วคลาด/สิ่งศักดิ์สิทธิ์คุ้มครอง): ฐานปานกลางถึงดี มีสิ่งศักดิ์สิทธิ์ช่วย
+  - กำลัง ๑๐ (กำลังเสาร์ - หนักแน่นแต่เหนื่อย), ๑๑ (ราชาโชค - มีวาสนาผู้ใหญ่หนุน), ๑๒ (กำลังราหู - พลิกผัน/ต่างถิ่น), ๑๓ (มหาอุด - เข้มแข็งฟันฝ่าได้), ๑๔ (กำลังจักรพรรดิ - ยิ่งใหญ่รุ่งเรือง), ๑๕ (กำลังจันทร์ - มีเสน่ห์เมตตา), ๑๖ (โสฬสมงคล - ดีเลิศสมบูรณ์พูนสุข), ๑๗ (กำลังพุธ - เจรจาเป็นเลิศ), ๑๘ (มหาจักร - โลดโผนสำเร็จใหญ่), ๑๙ (กำลังพฤหัส - ปัญญาเลิศผู้ใหญ่รัก), ๒๐ (กำลังเสาร์ใหญ่ - ภาระใหญ่ความสำเร็จใหญ่), ๒๑ (กำลังศุกร์ - สมบูรณ์ด้วยโภคทรัพย์และความสุข)
+
+[หมวดที่ ๓: คู่ธาตุ คู่สมพล คู่มิตร คู่ศัตรู ในเสาเดียวกัน]
+- คู่มิตร: ๑-๕ (อาทิตย์-พฤหัส ผู้ใหญ่หนุน), ๒-๔ (จันทร์-พุธ เจรจาพารวย), ๓-๖ (อังคาร-ศุกร์ เสน่ห์แรงกล้าหาญ), ๗-๘ (เสาร์-ราหู)
+- คู่ธาตุ: ๑-๗ (ธาตุไฟ), ๒-๕ (ธาตุดิน), ๓-๘ (ธาตุลม), ๔-๖ (ธาตุน้ำ) -> เสริมความมั่นคงในเสานั้น
+- คู่สมพล: ๑-๖, ๒-๘, ๓-๕, ๔-๗ -> เสริมกำลังความสำเร็จและอำนาจ
+- คู่ศัตรู: ๑-๓ (อุบัติเหตุ/ขัดแย้ง), ๒-๕ (คิดมาก/ขัดใจผู้ใหญ่), ๔-๘ (คดีความ/เอกสารผิดพลาด), ๖-๗ (รักขมขื่น/ทุกข์เรื่องเงินและรัก)
+
+[หมวดที่ ๔: หลักทักษาพยากรณ์]
+- บริวาร: คนใกล้ชิด ลูกน้อง คู่ครอง ครอบครัว
+- อายุ: สุขภาพ ความเป็นอยู่ ความยืนยาวของชีวิต
+- เดช: อำนาจ บารมี ชื่อเสียง เกียรติยศ การงาน
+- ศรี: โชคลาภ ความสำเร็จ สิริมงคล สิ่งดีงามที่เข้ามา
+- มูละ: ทรัพย์สิน มรดก บ้าน ที่ดิน หลักฐานความมั่นคง
+- อุตสาหะ: ความขยันหมั่นเพียร การริเริ่ม ความพยายาม
+- มนตรี: ผู้ใหญ่เจ้านาย ที่พึ่งพา การอุปถัมภ์ค้ำชู
+- กาลกิณี: อุปสรรค ศัตรู ความเสียหาย เรื่องเดือดร้อนใจ (เมื่อตกภพใดในเลข ๗ ตัว ภพนั้นจะให้โทษหรือมีปัญหาในรอบปีจรนั้น)
+`;
+
+        // State Variables
+        let customPdfText = localStorage.getItem('aj_pisit_pdf_text') || '';
+        let customPdfName = localStorage.getItem('aj_pisit_pdf_name') || '';
+        let currentChartData = null;
+        let currentPredictions = null;
+        let qaHistoryList = [];
+
+        // Constants for Thai Astrology
+        const THAI_MONTHS = [
+            "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
+            "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"
+        ];
+
+        const THAI_DAYS = [
+            { num: 1, name: "วันอาทิตย์", planet: "อาทิตย์ (๑)", color: "text-rose-400" },
+            { num: 2, name: "วันจันทร์", planet: "จันทร์ (๒)", color: "text-yellow-300" },
+            { num: 3, name: "วันอังคาร", planet: "อังคาร (๓)", color: "text-pink-400" },
+            { num: 4, name: "วันพุธ", planet: "พุธ (๔)", color: "text-emerald-400" },
+            { num: 5, name: "วันพฤหัสบดี", planet: "พฤหัสบดี (๕)", color: "text-orange-400" },
+            { num: 6, name: "วันศุกร์", planet: "ศุกร์ (๖)", color: "text-sky-400" },
+            { num: 7, name: "วันเสาร์", planet: "เสาร์ (๗)", color: "text-purple-400" }
+        ];
+
+        const THAI_LUNAR_MONTHS = [
+            "เดือนอ้าย (๑)", "เดือนยี่ (๒)", "เดือนสาม (๓)", "เดือนสี่ (๔)",
+            "เดือนห้า (๕)", "เดือนหก (๖)", "เดือนเจ็ด (๗)", "เดือนแปด (๘)",
+            "เดือนเก้า (๙)", "เดือนสิบ (๑๐)", "เดือนสิบเอ็ด (๑๑)", "เดือนสิบสอง (๑๒)"
+        ];
+
+        const ZODIAC_ANIMALS = [
+            "ปีชวด (๑)", "ปีฉลู (๒)", "ปีขาล (๓)", "ปีเถาะ (๔)",
+            "ปีมะโรง (๕)", "ปีมะเส็ง (๖)", "ปีมะเมีย (๗)", "ปีมะแม (๘)",
+            "ปีวอก (๙)", "ปีระกา (๑๐)", "ปีจอ (๑๑)", "ปีกุน (๑๒)"
+        ];
+
+        // 21 Houses (ภพ) in 3 rows of 7
+        const HOUSES_ROW_1 = ["อัตตะ", "หินะ", "ธานัง", "ปิตา", "มาตา", "โภคา", "มัชฌิมา"];
+        const HOUSES_ROW_2 = ["ตนุ", "กดุมภะ", "สหัชชะ", "พันธุ", "ปุตตะ", "อริ", "ปัตนิ"];
+        const HOUSES_ROW_3 = ["มรณะ", "สุภะ", "กัมมะ", "ลาภะ", "พยายะ", "ทาสา", "ทาสี"];
+
+        // Taksha Sequence (8 positions: 1, 2, 3, 4, 7, 5, 8, 6)
+        const TAKSHA_RING = [
+            { num: 1, label: "๑ (อาทิตย์)" },
+            { num: 2, label: "๒ (จันทร์)" },
+            { num: 3, label: "๓ (อังคาร)" },
+            { num: 4, label: "๔ (พุธ)" },
+            { num: 7, label: "๗ (เสาร์)" },
+            { num: 5, label: "๕ (พฤหัส)" },
+            { num: 8, label: "๘ (ราหู)" },
+            { num: 6, label: "๖ (ศุกร์)" }
+        ];
+        const TAKSHA_ROLES = ["บริวาร", "อายุ", "เดช", "ศรี", "มูละ", "อุตสาหะ", "มนตรี", "กาลกิณี"];
+
+        // ============================================================================
+        // 2. INITIALIZATION & UI HELPERS
+        // ============================================================================
+        window.onload = function() {
+            populateDropdowns();
+            setTodayTransit();
+            updateKnowledgeBaseUI();
+        };
+
+        function populateDropdowns() {
+            const birthDay = document.getElementById('birthDay');
+            const transitDay = document.getElementById('transitDay');
+            const birthMonth = document.getElementById('birthMonth');
+            const transitMonth = document.getElementById('transitMonth');
+            const birthHour = document.getElementById('birthHour');
+            const birthMinute = document.getElementById('birthMinute');
+
+            // Days 1-31
+            for (let d = 1; d <= 31; d++) {
+                birthDay.add(new Option(d, d));
+                transitDay.add(new Option(d, d));
+            }
+            birthDay.value = 15;
+
+            // Months
+            THAI_MONTHS.forEach((m, idx) => {
+                birthMonth.add(new Option(m, idx + 1));
+                transitMonth.add(new Option(m, idx + 1));
+            });
+            birthMonth.value = 6;
+
+            // Hours (---, 00 to 23)
+            birthHour.add(new Option("---", ""));
+            for (let h = 0; h <= 23; h++) {
+                const hStr = h.toString().padStart(2, '0');
+                birthHour.add(new Option(hStr, h));
+            }
+
+            // Minutes (00 to 59)
+            for (let min = 0; min <= 59; min++) {
+                const mStr = min.toString().padStart(2, '0');
+                birthMinute.add(new Option(mStr, min));
+            }
+        }
+
+        function setTodayTransit() {
+            // Default to current date in Thai BE (2569)
+            const now = new Date();
+            document.getElementById('transitDay').value = now.getDate();
+            document.getElementById('transitMonth').value = now.getMonth() + 1;
+            const beYear = now.getFullYear() + 543;
+            document.getElementById('transitYear').value = beYear >= 2569 ? beYear : 2569;
+        }
+
+        function resetForm() {
+            document.getElementById('astro-form').reset();
+            document.getElementById('birthDay').value = 15;
+            document.getElementById('birthMonth').value = 6;
+            document.getElementById('birthYear').value = 2535;
+            document.getElementById('birthHour').value = "";
+            document.getElementById('birthMinute').value = 0;
+            setTodayTransit();
+            document.getElementById('result-section').classList.add('hidden');
+            document.getElementById('btn-print').classList.add('hidden');
+            showToast("ล้างข้อมูลเรียบร้อยแล้ว", "info");
+        }
+
+        function showToast(message, type = "info") {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            let bgClass = "bg-mystic-800 border-gold-400 text-gold-200";
+            let icon = "fa-circle-info text-gold-400";
+            
+            if (type === "success") {
+                bgClass = "bg-emerald-950/95 border-emerald-400 text-emerald-100";
+                icon = "fa-circle-check text-emerald-400";
+            } else if (type === "error") {
+                bgClass = "bg-rose-950/95 border-rose-400 text-rose-100";
+                icon = "fa-triangle-exclamation text-rose-400";
+            }
+
+            toast.className = `pointer-events-auto p-3.5 rounded-xl border shadow-xl backdrop-blur-md flex items-center gap-3 text-sm transition-all duration-300 transform translate-y-0 opacity-100 ${bgClass}`;
+            toast.innerHTML = `<i class="fa-solid ${icon} text-base shrink-0"></i><span>${message}</span>`;
+            
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3800);
+        }
+
+        // ============================================================================
+        // 3. PDF UPLOAD & KNOWLEDGE BASE MANAGEMENT
+        // ============================================================================
+        async function handlePdfUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (file.type !== "application/pdf") {
+                showToast("กรุณาเลือกไฟล์นามสกุล .pdf เท่านั้น", "error");
+                return;
+            }
+
+            const progressContainer = document.getElementById('pdf-progress-container');
+            const progressBar = document.getElementById('pdf-progress-bar');
+            const progressText = document.getElementById('pdf-progress-text');
+            const progressPercent = document.getElementById('pdf-progress-percent');
+
+            progressContainer.classList.remove('hidden');
+            progressBar.style.width = '5%';
+            progressText.textContent = `กำลังเปิดไฟล์ ${file.name}...`;
+            progressPercent.textContent = '5%';
+
+            try {
+                const arrayBuffer = await file.arrayBuffer();
+                const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+                const totalPages = pdf.numPages;
+                let extractedText = "";
+
+                // Extract up to first 60 pages or ~45,000 characters to fit LocalStorage & LLM context cleanly
+                const maxPagesToRead = Math.min(totalPages, 60);
+
+                for (let pageNum = 1; pageNum <= maxPagesToRead; pageNum++) {
+                    const page = await pdf.getPage(pageNum);
+                    const textContent = await page.getTextContent();
+                    const pageStrings = textContent.items.map(item => item.str).join(' ');
+                    extractedText += `\n--- หน้า ${pageNum} ---\n` + pageStrings;
+
+                    const pct = Math.round((pageNum / maxPagesToRead) * 100);
+                    progressBar.style.width = `${pct}%`;
+                    progressText.textContent = `กำลังอ่านคัมภีร์หน้า ${pageNum}/${maxPagesToRead}...`;
+                    progressPercent.textContent = `${pct}%`;
+
+                    if (extractedText.length > 45000) break;
+                }
+
+                const cleanedText = extractedText.replace(/\s+/g, ' ').trim();
+                if (cleanedText.length < 50) {
+                    throw new Error("ไม่พบข้อความในไฟล์ PDF (ไฟล์อาจเป็นภาพสแกน)");
+                }
+
+                // Store up to 40,000 chars in localStorage safely
+                const trimmedForStorage = cleanedText.slice(0, 40000);
+                localStorage.setItem('aj_pisit_pdf_text', trimmedForStorage);
+                localStorage.setItem('aj_pisit_pdf_name', file.name);
+                
+                customPdfText = trimmedForStorage;
+                customPdfName = file.name;
+
+                updateKnowledgeBaseUI();
+                showToast(`โหลดคัมภีร์ "${file.name}" สำเร็จ!`, "success");
+            } catch (err) {
+                console.error(err);
+                showToast(`เกิดข้อผิดพลาดในการอ่าน PDF: ${err.message}`, "error");
+            } finally {
+                setTimeout(() => {
+                    progressContainer.classList.add('hidden');
+                }, 1000);
+                event.target.value = '';
+            }
+        }
+
+        function clearCustomPdf() {
+            localStorage.removeItem('aj_pisit_pdf_text');
+            localStorage.removeItem('aj_pisit_pdf_name');
+            customPdfText = '';
+            customPdfName = '';
+            updateKnowledgeBaseUI();
+            showToast("ลบไฟล์ PDF ที่อัปโหลดแล้ว กลับไปใช้คัมภีร์มาตรฐานในระบบ", "info");
+        }
+
+        function updateKnowledgeBaseUI() {
+            const statusPill = document.getElementById('kb-status-pill');
+            const infoBox = document.getElementById('pdf-info-box');
+            const filenameEl = document.getElementById('pdf-filename');
+            const statsEl = document.getElementById('pdf-stats');
+            const modalStatus = document.getElementById('modal-kb-status');
+            const modalPreview = document.getElementById('modal-kb-preview');
+
+            if (customPdfText && customPdfName) {
+                statusPill.textContent = "โหลดไฟล์ PDF แล้ว";
+                statusPill.className = "text-xs px-2.5 py-1 rounded-full bg-gold-500/20 text-gold-300 border border-gold-400/50 font-medium";
+                infoBox.classList.remove('hidden');
+                filenameEl.textContent = customPdfName;
+                statsEl.textContent = `บันทึกข้อมูลคัมภีร์แล้ว (${customPdfText.length.toLocaleString()} ตัวอักษร)`;
+                
+                modalStatus.textContent = `กำลังใช้งานไฟล์ "${customPdfName}" ร่วมกับหลักคัมภีร์มหาสัตตเลข`;
+                modalPreview.textContent = customPdfText.slice(0, 3500) + (customPdfText.length > 3500 ? "\n\n... [มีเนื้อหาเพิ่มเติมในหน่วยความจำ] ..." : "");
+            } else {
+                statusPill.textContent = "พร้อมใช้งาน (ฉบับมาตรฐาน)";
+                statusPill.className = "text-xs px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-medium";
+                infoBox.classList.add('hidden');
+                
+                modalStatus.textContent = "ใช้งานฐานความรู้หลักของอาจารย์พิสิษฐ์ (ฉบับฝังในระบบ)";
+                modalPreview.textContent = DEFAULT_SCRIPTURE_KNOWLEDGE.trim();
+            }
+        }
+
+        function toggleScriptureModal() {
+            const modal = document.getElementById('scripture-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        function getActiveScriptureContext() {
+            if (customPdfText && customPdfText.length > 100) {
+                return `ข้อมูลจากไฟล์ "${customPdfName}" ของอาจารย์พิสิษฐ์:\n${customPdfText.slice(0, 18000)}\n\nหลักเกณฑ์เสริม:\n${DEFAULT_SCRIPTURE_KNOWLEDGE}`;
+            }
+            return DEFAULT_SCRIPTURE_KNOWLEDGE;
+        }
+
+        // ============================================================================
+        // 4. THAI ASTROLOGY CALCULATION ENGINE (เลข 7 ตัว 4 ฐาน & ทักษา)
+        // ============================================================================
+        function calculateThaiAstrology(input) {
+            const { fullName, gender, birthDay, birthMonth, birthYearBE, birthHour, birthMinute, transitDay, transitMonth, transitYearBE } = input;
+            
+            const birthYearAD = birthYearBE - 543;
+            const transitYearAD = transitYearBE - 543;
+
+            // Create Date object for birth
+            let astroDate = new Date(birthYearAD, birthMonth - 1, birthDay);
+            let isBeforeDawn = false;
+
+            // Check 06:00 AM Thai Astrology cutoff (00:00 - 05:59 belongs to previous day)
+            if (birthHour !== "" && parseInt(birthHour, 10) < 6) {
+                isBeforeDawn = true;
+                astroDate.setDate(astroDate.getDate() - 1);
+            }
+
+            // 1. Day Number (1 = Sunday ... 7 = Saturday)
+            const jsDay = astroDate.getDay(); // 0 = Sun, 1 = Mon ... 6 = Sat
+            const dayNum = jsDay + 1;
+            const dayInfo = THAI_DAYS[jsDay];
+
+            // 2. Thai Lunar Month Approximation (อ้าย=1 to สิบสอง=12)
+            // Standard Thai Astrological Lunar Month calculation based on solar/lunar calendar offset
+            // Using accurate lunation reference (New Moon epoch) to compute Thai Lunar Month
+            const lunarMonthNum = computeThaiLunarMonth(astroDate);
+            const lunarMonthBase = ((lunarMonthNum - 1) % 7) + 1;
+
+            // 3. Thai Zodiac Year (ชวด=1 to กุน=12)
+            // In traditional Thai astrology (เลข 7 ตัว), Thai New Year (Songkran / ขึ้น ๑ ค่ำ เดือน ๕) changes the zodiac year.
+            // Specifically around April 13-16 (or lunar month 5). Using April 14 as standard Thai zodiac transition.
+            let astroZodiacYearBE = birthYearBE;
+            const effMonth = astroDate.getMonth() + 1;
+            const effDay = astroDate.getDate();
+            if (effMonth < 4 || (effMonth === 4 && effDay < 14)) {
+                astroZodiacYearBE -= 1;
+            }
+            // Reference: 2567 BE = มะโรง (5). (2567 - 4) % 12 = 7? Let's verify:
+            // 2563 = ชวด (1). (2563 - 2563) % 12 = 0 -> +1 = 1 (ชวด)
+            const zodiacIndex = (((astroZodiacYearBE - 2563) % 12) + 12) % 12; // 0 = ชวด ... 11 = กุน
+            const zodiacNum = zodiacIndex + 1; // 1 to 12
+            const zodiacBase = ((zodiacNum - 1) % 7) + 1;
+
+            // Generate 3 Bases (7 columns each)
+            const base1 = []; // วัน
+            const base2 = []; // เดือน
+            const base3 = []; // ปี
+            const base4 = []; // ผลรวมฐาน 1+2+3
+
+            for (let i = 0; i < 7; i++) {
+                const v1 = ((dayNum - 1 + i) % 7) + 1;
+                const v2 = ((lunarMonthBase - 1 + i) % 7) + 1;
+                const v3 = ((zodiacBase - 1 + i) % 7) + 1;
+                const v4 = v1 + v2 + v3;
+
+                base1.push(v1);
+                base2.push(v2);
+                base3.push(v3);
+                base4.push(v4);
+            }
+
+            // Calculate Age (อายุย่าง) at Transit Date
+            const birthDateExact = new Date(birthYearAD, birthMonth - 1, birthDay);
+            const transitDateExact = new Date(transitYearAD, transitMonth - 1, transitDay);
+            
+            let completedYears = transitYearAD - birthYearAD;
+            const hasHadBirthdayThisYear = 
+                (transitMonth > birthMonth) || 
+                (transitMonth === birthMonth && transitDay >= birthDay);
+            
+            if (!hasHadBirthdayThisYear) {
+                completedYears -= 1;
+            }
+            const ageYang = Math.max(1, completedYears + 1); // อายุย่าง
+
+            // Calculate Taksha (เดิม & จร)
+            const taksha = computeTaksha(dayNum, gender, ageYang);
+
+            return {
+                fullName,
+                gender,
+                birthDisplay: `${birthDay} ${THAI_MONTHS[birthMonth - 1]} พ.ศ. ${birthYearBE}` + 
+                    (birthHour !== "" ? ` เวลา ${birthHour.toString().padStart(2, '0')}:${birthMinute.toString().padStart(2, '0')} น.` : " (ไม่ระบุเวลาเกิด)"),
+                transitDisplay: `${transitDay} ${THAI_MONTHS[transitMonth - 1]} พ.ศ. ${transitYearBE}`,
+                isBeforeDawn,
+                astroDayName: dayInfo.name,
+                dayNum,
+                lunarMonthNum,
+                lunarMonthName: THAI_LUNAR_MONTHS[lunarMonthNum - 1],
+                lunarMonthBase,
+                zodiacNum,
+                zodiacName: ZODIAC_ANIMALS[zodiacIndex],
+                zodiacBase,
+                base1,
+                base2,
+                base3,
+                base4,
+                ageYang,
+                taksha
+            };
+        }
+
+        // Accurate Thai Lunar Month Calculation (เดือนอ้าย=1 to เดือนสิบสอง=12)
+        function computeThaiLunarMonth(dateObj) {
+            // Known New Moon reference: Jan 29, 2025 (ขึ้น ๑ ค่ำ เดือน ๓ ปีมะโรง)
+            const refNewMoon = Date.UTC(2025, 0, 29, 12, 36, 0);
+            const synodicMonth = 29.530588853; // days
+            
+            const targetUTC = Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), 12, 0, 0);
+            const diffDays = (targetUTC - refNewMoon) / (1000 * 60 * 60 * 24);
+            const lunationsSinceRef = Math.floor(diffDays / synodicMonth);
+            
+            // At lunationsSinceRef = 0 (Jan 29, 2025), Thai lunar month is 3 (เดือนสาม)
+            // Account for Adhikamasa (leap month - เดือนแปดสองหน) roughly every 2.7 years
+            const leapMonthsApprox = Math.floor(lunationsSinceRef / 33.5);
+            let thaiMonth = (((3 - 1 + lunationsSinceRef - leapMonthsApprox) % 12) + 12) % 12 + 1;
+            return thaiMonth;
+        }
+
+        // Compute Taksha Original & Transit
+        function computeTaksha(dayNum, gender, ageYang) {
+            // Find starting index in TAKSHA_RING (1, 2, 3, 4, 7, 5, 8, 6)
+            const startIdx = TAKSHA_RING.findIndex(item => item.num === dayNum);
+            
+            // Original Taksha (ทักษาเดิม): always clockwise from birth day
+            const originalMap = {};
+            const originalByRole = {};
+            for (let i = 0; i < 8; i++) {
+                const ringItem = TAKSHA_RING[(startIdx + i) % 8];
+                const role = TAKSHA_ROLES[i];
+                originalMap[ringItem.num] = role;
+                originalByRole[role] = ringItem;
+            }
+
+            // Transit Taksha (ทักษาจร):
+            // Count ageYang steps starting at birth day (age 1 = birth day).
+            // Direction: Male counts clockwise (+1), Female counts counter-clockwise (-1) per traditional Thai Taksha (ทักษาจรชายเวียนขวา หญิงเวียนซ้าย)
+            // Note: In 7-number astrology, Sri-Jor and Kalakinee-Jor are determined from the Transit Briwan (ภูมิอายุจร)
+            const direction = (gender === "หญิง") ? -1 : 1;
+            const steps = (ageYang - 1) % 8;
+            const transitBriwanIdx = (((startIdx + direction * steps) % 8) + 8) % 8;
+
+            const transitMap = {};
+            const transitByRole = {};
+            for (let i = 0; i < 8; i++) {
+                // Role sequence always proceeds clockwise around the 8-direction ring from Transit Briwan
+                const ringItem = TAKSHA_RING[(transitBriwanIdx + i) % 8];
+                const role = TAKSHA_ROLES[i];
+                transitMap[ringItem.num] = role;
+                transitByRole[role] = ringItem;
+            }
+
+            return {
+                originalMap,
+                originalByRole,
+                transitMap,
+                transitByRole,
+                sriOriginal: originalByRole["ศรี"].num,
+                kalakineeOriginal: originalByRole["กาลกิณี"].num,
+                sriTransit: transitByRole["ศรี"].num,
+                kalakineeTransit: transitByRole["กาลกิณี"].num,
+                briwanTransit: transitByRole["บริวาร"]
+            };
+        }
+
+        // ============================================================================
+        // 5. RENDERING CHARTS & TABLES
+        // ============================================================================
+        function renderAstrologyTables(data) {
+            // Header Banner
+            document.getElementById('res-name').textContent = `คุณ${data.fullName} (${data.gender})`;
+            document.getElementById('res-birth-info').textContent = 
+                `เกิด${data.birthDisplay} • ตรงกับ ${data.astroDayName} (${data.dayNum}) ${data.lunarMonthName} (ฐาน ${data.lunarMonthBase}) ${data.zodiacName} (ฐาน ${data.zodiacBase})`;
+            
+            const cutoffNote = document.getElementById('res-cutoff-note');
+            if (data.isBeforeDawn) {
+                cutoffNote.classList.remove('hidden');
+                cutoffNote.querySelector('span').textContent = `หมายเหตุ: เกิดช่วง 00:00 - 05:59 น. ระบบนับวันทางโหราศาสตร์ไทยเป็น ${data.astroDayName} (วันก่อนหน้า)`;
+            } else {
+                cutoffNote.classList.add('hidden');
+            }
+
+            document.getElementById('res-code').textContent = `${data.dayNum} - ${data.lunarMonthBase} - ${data.zodiacBase}`;
+            document.getElementById('res-age').textContent = `${data.ageYang} ปี`;
+            document.getElementById('res-transit-date').textContent = data.transitDisplay;
+
+            // Render 7-Number 4-Base Table
+            const tbody = document.getElementById('chart-table-body');
+            tbody.innerHTML = '';
+
+            const rowsConfig = [
+                { title: "ฐานที่ ๑ (วัน)", nums: data.base1, houses: HOUSES_ROW_1, isSum: false },
+                { title: "ฐานที่ ๒ (เดือน)", nums: data.base2, houses: HOUSES_ROW_2, isSum: false },
+                { title: "ฐานที่ ๓ (ปี)", nums: data.base3, houses: HOUSES_ROW_3, isSum: false },
+                { title: "ฐานที่ ๔ (กำลัง)", nums: data.base4, houses: null, isSum: true }
+            ];
+
+            rowsConfig.forEach(row => {
+                const tr = document.createElement('tr');
+                tr.className = row.isSum ? "bg-mystic-950/80 font-semibold" : "bg-mystic-900/40";
+
+                let cellsHtml = `<td class="py-3 px-3 text-left font-display text-xs sm:text-sm text-gold-300 border-r border-gold-500/20">${row.title}</td>`;
+
+                row.nums.forEach((num, idx) => {
+                    const houseName = row.houses ? row.houses[idx] : getBase4MeaningShort(num);
+                    
+                    // Highlight Sri-Transit (Green) or Kalakinee-Transit (Red)
+                    let badgeClass = "text-white";
+                    let cellBg = "";
+                    if (!row.isSum) {
+                        if (num === data.taksha.sriTransit) {
+                            badgeClass = "text-emerald-300 font-bold";
+                            cellBg = "bg-emerald-500/10";
+                        } else if (num === data.taksha.kalakineeTransit) {
+                            badgeClass = "text-rose-400 font-bold";
+                            cellBg = "bg-rose-500/10";
+                        }
+                    } else {
+                        badgeClass = "text-gold-400 font-bold";
+                    }
+
+                    cellsHtml += `
+                        <td class="py-2.5 px-1 astro-cell border-r border-gold-500/15 ${cellBg}">
+                            <div class="font-display text-lg sm:text-xl ${badgeClass}">${num}</div>
+                            <div class="text-[11px] sm:text-xs text-purple-200/80 mt-0.5">${houseName}</div>
+                        </td>
+                    `;
+                });
+
+                tr.innerHTML = cellsHtml;
+                tbody.appendChild(tr);
+            });
+
+            // Render Taksha Table
+            const takshaBody = document.getElementById('taksha-table-body');
+            takshaBody.innerHTML = '';
+
+            TAKSHA_ROLES.forEach(role => {
+                const orig = data.taksha.originalByRole[role];
+                const tran = data.taksha.transitByRole[role];
+
+                let rowHighlight = "";
+                let roleTextClass = "text-gold-200";
+                if (role === "ศรี") {
+                    rowHighlight = "bg-emerald-500/10";
+                    roleTextClass = "text-emerald-300 font-semibold";
+                } else if (role === "กาลกิณี") {
+                    rowHighlight = "bg-rose-500/10";
+                    roleTextClass = "text-rose-300 font-semibold";
+                }
+
+                const tr = document.createElement('tr');
+                tr.className = rowHighlight;
+                tr.innerHTML = `
+                    <td class="py-2 px-3 font-display ${roleTextClass}">${role}</td>
+                    <td class="py-2 px-2 text-center text-purple-100">${orig.label}</td>
+                    <td class="py-2 px-2 text-center font-medium ${role === 'ศรี' ? 'text-emerald-300' : role === 'กาลกิณี' ? 'text-rose-300' : 'text-gold-300'}">${tran.label}</td>
+                `;
+                takshaBody.appendChild(tr);
+            });
+        }
+
+        function getBase4MeaningShort(sum) {
+            const map = {
+                3: "กำลังน้อย", 4: "เหนื่อยก่อน", 5: "พึ่งตนเอง", 6: "กำลังอาทิตย์",
+                7: "อดทนสู้", 8: "กำลังอังคาร", 9: "กำลังเกตุ", 10: "กำลังเสาร์",
+                11: "ราชาโชค", 12: "กำลังราหู", 13: "มหาอุด", 14: "จักรพรรดิ",
+                15: "กำลังจันทร์", 16: "โสฬสมงคล", 17: "กำลังพุธ", 18: "มหาจักร",
+                19: "กำลังพฤหัส", 20: "เสาร์ใหญ่", 21: "กำลังศุกร์"
+            };
+            return map[sum] || `กำลัง ${sum}`;
+        }
+
+        // ============================================================================
+        // 6. GEMINI API INTEGRATION (8-CATEGORY PREDICTION & Q&A)
+        // ============================================================================
+        async function callGeminiWithRetry(payload, maxRetries = 4) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
+            let delay = 1000;
+
+            for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+
+                    const data = await response.json();
+                    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (!text) throw new Error("Empty response from Gemini");
+                    return text;
+                } catch (error) {
+                    if (attempt === maxRetries) throw error;
+                    await new Promise(res => setTimeout(res, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        function buildChartSummaryPrompt(data) {
+            // Find which housesSri-Transit and Kalakinee-Transit hit
+            const findHousesForNum = (targetNum) => {
+                const hits = [];
+                data.base1.forEach((n, i) => { if (n === targetNum) hits.push(`${HOUSES_ROW_1[i]} (ฐานวัน)`); });
+                data.base2.forEach((n, i) => { if (n === targetNum) hits.push(`${HOUSES_ROW_2[i]} (ฐานเดือน)`); });
+                data.base3.forEach((n, i) => { if (n === targetNum) hits.push(`${HOUSES_ROW_3[i]} (ฐานปี)`); });
+                return hits.join(", ");
+            };
+
+            const sriOrigHits = findHousesForNum(data.taksha.sriOriginal);
+            const kalaOrigHits = findHousesForNum(data.taksha.kalakineeOriginal);
+            const sriTranHits = findHousesForNum(data.taksha.sriTransit);
+            const kalaTranHits = findHousesForNum(data.taksha.kalakineeTransit);
+
+            return `
+ข้อมูลดวงชะตาของเจ้าชะตา:
+- ชื่อ-สกุล: คุณ${data.fullName} (เพศ${data.gender})
+- ข้อมูลเกิด: ${data.birthDisplay}
+- วันเกิดทางโหราศาสตร์ไทย: ${data.astroDayName} (เลข ${data.dayNum}) | ${data.lunarMonthName} (ฐาน ${data.lunarMonthBase}) | ${data.zodiacName} (ฐาน ${data.zodiacBase})
+- วันจรที่พยากรณ์: ${data.transitDisplay} (อายุย่าง ${data.ageYang} ปี)
+
+ผังเลข ๗ ตัว ๔ ฐาน:
+- ฐานที่ ๑ (วัน): ${data.base1.map((n, i) => `${HOUSES_ROW_1[i]}=${n}`).join(', ')}
+- ฐานที่ ๒ (เดือน): ${data.base2.map((n, i) => `${HOUSES_ROW_2[i]}=${n}`).join(', ')}
+- ฐานที่ ๓ (ปี): ${data.base3.map((n, i) => `${HOUSES_ROW_3[i]}=${n}`).join(', ')}
+- ฐานที่ ๔ (กำลังพระเคราะห์): ${data.base4.map((n, i) => `เสา${i+1}(${HOUSES_ROW_1[i]}/${HOUSES_ROW_2[i]}/${HOUSES_ROW_3[i]})=${n}`).join(', ')}
+
+หลักทักษาเดิม:
+- บริวาร=${data.taksha.originalByRole["บริวาร"].label}, อายุ=${data.taksha.originalByRole["อายุ"].label}, เดช=${data.taksha.originalByRole["เดช"].label}, ศรี=${data.taksha.originalByRole["ศรี"].label}, มูละ=${data.taksha.originalByRole["มูละ"].label}, อุตสาหะ=${data.taksha.originalByRole["อุตสาหะ"].label}, มนตรี=${data.taksha.originalByRole["มนตรี"].label}, กาลกิณี=${data.taksha.originalByRole["กาลกิณี"].label}
+- ศรีเดิม (เลข ${data.taksha.sriOriginal}) ตกภพ: ${sriOrigHits}
+- กาลกิณีเดิม (เลข ${data.taksha.kalakineeOriginal}) ตกภพ: ${kalaOrigHits}
+
+หลักทักษาจร (อายุย่าง ${data.ageYang} ปี ณ ${data.transitDisplay}):
+- บริวารจร=${data.taksha.transitByRole["บริวาร"].label}, อายุจร=${data.taksha.transitByRole["อายุ"].label}, เดชจร=${data.taksha.transitByRole["เดช"].label}, ศรีจร=${data.taksha.transitByRole["ศรี"].label}, มูละจร=${data.taksha.transitByRole["มูละ"].label}, อุตสาหะจร=${data.taksha.transitByRole["อุตสาหะ"].label}, มนตรีจร=${data.taksha.transitByRole["มนตรี"].label}, กาลกิณีจร=${data.taksha.transitByRole["กาลกิณี"].label}
+- ศรีจร (เลข ${data.taksha.sriTransit}) ตกภพ: ${sriTranHits}
+- กาลกิณีจร (เลข ${data.taksha.kalakineeTransit}) ตกภพ: ${kalaTranHits}
+`;
+        }
+
+        async function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const fullName = document.getElementById('fullName').value.trim();
+            if (!fullName) {
+                showToast("กรุณากรอกชื่อ-สกุลของเจ้าชะตา", "error");
+                return;
+            }
+
+            const gender = document.querySelector('input[name="gender"]:checked').value;
+            const birthDay = parseInt(document.getElementById('birthDay').value, 10);
+            const birthMonth = parseInt(document.getElementById('birthMonth').value, 10);
+            const birthYearBE = parseInt(document.getElementById('birthYear').value, 10);
+            const birthHour = document.getElementById('birthHour').value;
+            const birthMinute = parseInt(document.getElementById('birthMinute').value, 10);
+
+            const transitDay = parseInt(document.getElementById('transitDay').value, 10);
+            const transitMonth = parseInt(document.getElementById('transitMonth').value, 10);
+            const transitYearBE = parseInt(document.getElementById('transitYear').value, 10);
+
+            // Calculate Chart
+            currentChartData = calculateThaiAstrology({
+                fullName, gender, birthDay, birthMonth, birthYearBE, birthHour, birthMinute,
+                transitDay, transitMonth, transitYearBE
+            });
+
+            // Reset Q&A history for new person
+            qaHistoryList = [];
+            document.getElementById('qa-history').innerHTML = `
+                <div class="p-4 rounded-xl bg-mystic-950/70 border border-gold-500/20 text-sm text-purple-200/90 flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-full bg-gold-500/20 border border-gold-400/50 flex items-center justify-center text-gold-400 shrink-0 mt-0.5">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <div>
+                        <p class="font-display font-semibold text-gold-300">อาจารย์พิสิษฐ์</p>
+                        <p class="mt-1 leading-relaxed">
+                            เจริญสุขสวัสดีครับคุณ${fullName} อาจารย์ได้ผูกดวงเลข ๗ ตัว ๔ ฐาน และตรวจทักษาของท่านเรียบร้อยแล้ว หากมีคำถามเพิ่มเติม สามารถพิมพ์ถามอาจารย์ด้านล่างได้เลยครับ
+                        </p>
+                    </div>
+                </div>
+            `;
+
+            // Show Result Section & Render Tables
+            const resultSection = document.getElementById('result-section');
+            resultSection.classList.remove('hidden');
+            document.getElementById('btn-print').classList.remove('hidden');
+            renderAstrologyTables(currentChartData);
+
+            // Scroll smoothly to results
+            resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            // Call Gemini API for 8-Category Deep Prediction
+            await generateEightPredictions(currentChartData);
+        }
+
+        async function generateEightPredictions(chartData) {
+            const loadingEl = document.getElementById('ai-loading');
+            const contentEl = document.getElementById('prediction-content');
+            const submitBtn = document.getElementById('btn-submit');
+
+            loadingEl.classList.remove('hidden');
+            contentEl.classList.add('hidden');
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-60');
+
+            const scriptureText = getActiveScriptureContext();
+            const chartSummary = buildChartSummaryPrompt(chartData);
+
+            const systemPrompt = `คุณคือ "อาจารย์พิสิษฐ์" ปรมาจารย์ด้านโหราศาสตร์ไทย ผู้เชี่ยวชาญคัมภีร์มหาสัตตเลข เลข ๗ ตัว ๔ ฐาน และหลักทักษาพยากรณ์
+บุคลิกการตอบ: สุขุม เมตตา น่าเลื่อมใส มีเหตุมีผล อ้างอิงตำแหน่งภพ ดาวพระเคราะห์ กำลังฐานที่ ๔ และทักษาเดิม-ทักษาจรอย่างแม่นยำตามหลักคัมภีร์มหาสัตตเลข ไม่เพ้อฝัน และให้คำแนะนำเชิงสร้างสรรค์ในการดำเนินชีวิต
+กฎสำคัญ: ต้องอ้างอิงเนื้อหาจากฐานข้อมูลคัมภีร์มหาสัตตเลขที่ให้มาประกอบการวิเคราะห์ดวงชะตาของเจ้าชะตาอย่างละเอียด ชัดเจน อ่านง่าย (ใช้ Markdown เช่น **ตัวหนา** หรือรายการย่อยได้)`;
+
+            const userQuery = `จงพยากรณ์ดวงชะตาของเจ้าชะตาผู้นี้อย่างละเอียดครบทั้ง 8 หมวดหมู่ โดยอ้างอิงผังเลข 7 ตัว 4 ฐาน ทักษา และเนื้อหาจากคัมภีร์มหาสัตตเลข:
+
+${chartSummary}
+
+=== ฐานข้อมูลคัมภีร์มหาสัตตเลข ของอาจารย์พิสิษฐ์ ===
+${scriptureText}
+
+กรุณาตอบกลับเป็น JSON ตามโครงสร้างที่กำหนด โดยแต่ละหมวดควรมีความยาวประมาณ 2-3 ย่อหน้า (เจาะลึก ระบุเลขดาว ภพ และกำลังฐานที่ 4 ที่เกี่ยวข้องจริงในดวงนี้):
+1. personality: พื้นฐานดวงบุคคล / อุปนิสัย (วิเคราะห์จาก อัตตะ, ตนุ, มัชฌิมา และฐานที่ 4)
+2. career: การงาน / อาชีพ (วิเคราะห์จาก กัมมะ, อุตสาหะ, สุภะ และดาวคู่ธาตุ/คู่สมพล)
+3. finance: การเงิน / ทรัพย์สิน (วิเคราะห์จาก ธานัง, กดุมภะ, โภคา และมูละ)
+4. love: ความรัก / ครอบครัว (วิเคราะห์จาก ปัตนิ, พันธุ, ปิตา, มาตา และดาวศุกร์/จันทร์)
+5. luck: โชคลาภ / ลาภลอย (วิเคราะห์จาก ลาภะ, สุภะ, ศรี และเลขเด่นนำโชคประจำดวง)
+6. health: สุขภาพ / ข้อควรระวัง (วิเคราะห์จาก พยายะ, มรณะ, อริ, หินะ และกาลกิณี)
+7. taksha: วิเคราะห์ดวงตามหลักทักษา (ทักษาเดิมและทักษาจร ดาวไหนเป็นศรี ดาวไหนเป็นกาลกิณีในปีนี้ และกระทบภพใดบ้าง)
+8. transit: การทำนายดวงจรในรอบหนึ่งปี (อ้างอิงจาก "วันจร" อายุย่าง ${chartData.ageYang} ปี ตกภูมิทักษาใด เลขจรกระทบฐานใดในรอบ 1 ปีนี้ พร้อมคำแนะนำวิธีเสริมดวงและทำบุญที่เหมาะสมกับดวง)`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            personality: { type: "STRING" },
+                            career: { type: "STRING" },
+                            finance: { type: "STRING" },
+                            love: { type: "STRING" },
+                            luck: { type: "STRING" },
+                            health: { type: "STRING" },
+                            taksha: { type: "STRING" },
+                            transit: { type: "STRING" }
+                        },
+                        required: ["personality", "career", "finance", "love", "luck", "health", "taksha", "transit"]
+                    }
+                }
+            };
+
+            try {
+                const rawJson = await callGeminiWithRetry(payload);
+                const parsed = JSON.parse(rawJson);
+                currentPredictions = parsed;
+                renderPredictionCards(parsed);
+                
+                loadingEl.classList.add('hidden');
+                contentEl.classList.remove('hidden');
+                showToast("อาจารย์พิสิษฐ์พยากรณ์ดวงชะตาครบทั้ง ๘ หมวดเรียบร้อยแล้ว", "success");
+            } catch (error) {
+                console.error("Prediction Error:", error);
+                loadingEl.innerHTML = `
+                    <div class="p-6 rounded-xl bg-rose-950/50 border border-rose-500/40 max-w-md mx-auto space-y-3">
+                        <i class="fa-solid fa-triangle-exclamation text-rose-400 text-3xl"></i>
+                        <p class="font-display text-base font-semibold text-rose-200">ขออภัย ระบบเชื่อมต่อการพยากรณ์ขัดข้องชั่วคราว</p>
+                        <p class="text-xs text-rose-300/80">${error.message}</p>
+                        <button type="button" onclick="generateEightPredictions(currentChartData)" class="px-4 py-2 rounded-xl gold-btn font-display font-semibold text-xs">
+                            ลองใหม่อีกครั้ง
+                        </button>
+                    </div>
+                `;
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-60');
+            }
+        }
+
+        function renderPredictionCards(predictions) {
+            const container = document.getElementById('prediction-cards');
+            container.innerHTML = '';
+
+            const categories = [
+                { key: 'personality', title: '๑. พื้นฐานดวงบุคคล / อุปนิสัย', subtitle: 'วิเคราะห์จาก อัตตะ • ตนุ • มัชฌิมา • ฐานที่ ๔', icon: 'fa-user-astronaut', accent: 'border-gold-400/50' },
+                { key: 'career', title: '๒. การงาน / อาชีพที่ถูกโฉลก', subtitle: 'วิเคราะห์จาก กัมมะ • อุตสาหะ • คู่ธาตุ/คู่สมพล', icon: 'fa-briefcase', accent: 'border-sky-400/40' },
+                { key: 'finance', title: '๓. การเงิน / ทรัพย์สิน', subtitle: 'วิเคราะห์จาก ธานัง • กดุมภะ • โภคา • มูละ', icon: 'fa-coins', accent: 'border-amber-400/50' },
+                { key: 'love', title: '๔. ความรัก / ครอบครัว', subtitle: 'วิเคราะห์จาก ปัตนิ • พันธุ • ปิตา • มาตา', icon: 'fa-heart', accent: 'border-pink-400/40' },
+                { key: 'luck', title: '๕. โชคลาภ / ลาภลอย', subtitle: 'วิเคราะห์จาก ลาภะ • สุภะ • ศรี • เลขมงคลประจำดวง', icon: 'fa-clover', accent: 'border-emerald-400/40' },
+                { key: 'health', title: '๖. สุขภาพ / ข้อควรระวัง', subtitle: 'วิเคราะห์จาก พยายะ • มรณะ • อริ • หินะ', icon: 'fa-heart-pulse', accent: 'border-rose-400/40' },
+                { key: 'taksha', title: '๗. วิเคราะห์ดวงตามหลักทักษา', subtitle: 'เจาะลึกทักษาเดิม และ ทักษาจร (ศรี - กาลกิณี)', icon: 'fa-compass', accent: 'border-purple-400/50' },
+                { key: 'transit', title: '๘. การทำนายดวงจรในรอบหนึ่งปี', subtitle: 'พยากรณ์เกณฑ์ชะตาประจำปีจร และวิธีเสริมดวง', icon: 'fa-calendar-days', accent: 'border-gold-400/60', fullWidth: true }
+            ];
+
+            categories.forEach(cat => {
+                const rawMarkdown = predictions[cat.key] || "ไม่มีข้อมูล";
+                const htmlBody = marked.parse(rawMarkdown);
+
+                const card = document.createElement('article');
+                card.className = `prediction-card bg-mystic-950/75 rounded-2xl p-5 border ${cat.accent} space-y-3 transition-all ${cat.fullWidth ? 'md:col-span-2' : ''}`;
+                card.dataset.category = cat.key;
+
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-3 border-b border-gold-500/20 pb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-mystic-800 border border-gold-500/30 flex items-center justify-center text-gold-400 shrink-0">
+                                <i class="fa-solid ${cat.icon} text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display text-base sm:text-lg font-bold text-gold-300">${cat.title}</h3>
+                                <p class="text-xs text-purple-300/70">${cat.subtitle}</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="copySingleCategory('${cat.key}', '${cat.title}')" class="no-print text-xs px-2.5 py-1.5 rounded-lg bg-mystic-800 hover:bg-mystic-700 text-purple-200 border border-gold-500/20 transition shrink-0" title="คัดลอกหมวดนี้">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="prose-thai text-sm sm:text-base">
+                        ${htmlBody}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            // Reset filter pills to 'all'
+            filterCategory('all');
+        }
+
+        function filterCategory(catKey) {
+            const pills = document.querySelectorAll('.cat-pill');
+            pills.forEach(pill => {
+                if (pill.dataset.cat === catKey) {
+                    pill.className = "cat-pill active px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-display font-medium bg-gold-500 text-mystic-950 transition";
+                } else {
+                    pill.className = "cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-display font-medium bg-mystic-800 text-gold-200 hover:bg-mystic-700 border border-gold-500/30 transition";
+                }
+            });
+
+            const cards = document.querySelectorAll('.prediction-card');
+            cards.forEach(card => {
+                if (catKey === 'all' || card.dataset.category === catKey) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // ============================================================================
+        // 7. CUSTOMER Q&A WITH AJARN PISIT
+        // ============================================================================
+        function fillSampleQuestion(text) {
+            const input = document.getElementById('customer-question');
+            input.value = text;
+            input.focus();
+        }
+
+        async function handleQuestionSubmit(event) {
+            event.preventDefault();
+            if (!currentChartData) {
+                showToast("กรุณากรอกข้อมูลและผูกดวงชะตาก่อนส่งคำถามครับ", "error");
+                return;
+            }
+
+            const input = document.getElementById('customer-question');
+            const question = input.value.trim();
+            if (!question) return;
+
+            const askBtn = document.getElementById('btn-ask');
+            const qaHistoryEl = document.getElementById('qa-history');
+
+            // Append Customer Question Bubble
+            const userBubble = document.createElement('div');
+            userBubble.className = "p-4 rounded-xl bg-mystic-800/80 border border-purple-400/30 text-sm text-white flex items-start gap-3 ml-0 sm:ml-10";
+            userBubble.innerHTML = `
+                <div class="w-9 h-9 rounded-full bg-purple-500/20 border border-purple-400/50 flex items-center justify-center text-purple-300 shrink-0 mt-0.5">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="flex-1">
+                    <p class="font-display font-semibold text-purple-200">คำถามจากคุณ${currentChartData.fullName}</p>
+                    <p class="mt-1 leading-relaxed text-base">${escapeHtml(question)}</p>
+                </div>
+            `;
+            qaHistoryEl.appendChild(userBubble);
+
+            // Append Thinking Bubble
+            const loadingBubble = document.createElement('div');
+            loadingBubble.className = "p-4 rounded-xl bg-mystic-950/80 border border-gold-500/30 text-sm text-gold-200 flex items-center gap-3 mr-0 sm:mr-10";
+            loadingBubble.innerHTML = `
+                <div class="w-9 h-9 rounded-full bg-gold-500/20 border border-gold-400/50 flex items-center justify-center text-gold-400 shrink-0">
+                    <i class="fa-solid fa-spinner animate-spin"></i>
+                </div>
+                <div>
+                    <p class="font-display font-semibold text-gold-300">อาจารย์พิสิษฐ์กำลังตรวจดวงเพื่อตอบคำถาม...</p>
+                </div>
+            `;
+            qaHistoryEl.appendChild(loadingBubble);
+            qaHistoryEl.scrollTop = qaHistoryEl.scrollHeight;
+
+            input.value = '';
+            input.disabled = true;
+            askBtn.disabled = true;
+
+            const scriptureText = getActiveScriptureContext();
+            const chartSummary = buildChartSummaryPrompt(currentChartData);
+
+            const systemPrompt = `คุณคือ "อาจารย์พิสิษฐ์" ผู้เชี่ยวชาญโหราศาสตร์ไทย คัมภีร์มหาสัตตเลข เลข ๗ ตัว ๔ ฐาน และหลักทักษา
+จงตอบคำถามของลูกค้าอย่างตรงประเด็น เมตตา สุขุม และชัดเจน โดยต้องอ้างอิงตำแหน่งดาว ภพทั้ง ๒๑ ภพ กำลังฐานที่ ๔ ทักษาเดิม-ทักษาจร ของลูกค้ารายนี้ และหลักการจากคัมภีร์มหาสัตตเลขประกอบคำอธิบายเสมอ`;
+
+            const userQuery = `ดวงชะตาของลูกค้า:
+${chartSummary}
+
+=== ฐานข้อมูลคัมภีร์มหาสัตตเลข ของอาจารย์พิสิษฐ์ ===
+${scriptureText}
+
+คำถามของลูกค้า: "${question}"
+
+จงตอบคำถามนี้ในฐานะอาจารย์พิสิษฐ์ พร้อมสรุปคำแนะนำที่ปฏิบัติได้จริง:`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            try {
+                const answerMarkdown = await callGeminiWithRetry(payload);
+                const answerHtml = marked.parse(answerMarkdown);
+
+                loadingBubble.innerHTML = `
+                    <div class="w-9 h-9 rounded-full bg-gold-500/20 border border-gold-400/50 flex items-center justify-center text-gold-400 shrink-0 mt-0.5">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <div class="flex-1 space-y-1">
+                        <p class="font-display font-semibold text-gold-300">คำตอบจากอาจารย์พิสิษฐ์</p>
+                        <div class="prose-thai text-sm sm:text-base">${answerHtml}</div>
+                    </div>
+                `;
+                loadingBubble.classList.remove('items-center');
+                loadingBubble.classList.add('items-start');
+                qaHistoryList.push({ question, answer: answerMarkdown });
+            } catch (err) {
+                loadingBubble.innerHTML = `
+                    <i class="fa-solid fa-circle-exclamation text-rose-400 text-lg"></i>
+                    <span class="text-rose-300">ขออภัย ระบบไม่สามารถประมวลผลคำตอบได้ในขณะนี้ กรุณาลองส่งคำถามใหม่อีกครั้งครับ</span>
+                `;
+            } finally {
+                input.disabled = false;
+                askBtn.disabled = false;
+                input.focus();
+                qaHistoryEl.scrollTop = qaHistoryEl.scrollHeight;
+            }
+        }
+
+        // ============================================================================
+        // 8. CLIPBOARD & UTILITY FUNCTIONS
+        // ============================================================================
+        function copyToClipboardFallback(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast("คัดลอกข้อความลงคลิปบอร์ดแล้ว", "success");
+            } catch (err) {
+                showToast("ไม่สามารถคัดลอกข้อความได้", "error");
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function copySingleCategory(key, title) {
+            if (!currentPredictions || !currentPredictions[key]) return;
+            const plainText = `${title}\nดวงชะตาคุณ${currentChartData.fullName} (โดยอาจารย์พิสิษฐ์)\n\n${currentPredictions[key].replace(/\*\*/g, '')}`;
+            copyToClipboardFallback(plainText);
+        }
+
+        function copyAllPredictions() {
+            if (!currentPredictions || !currentChartData) return;
+            const titles = {
+                personality: "๑. พื้นฐานดวงบุคคล / อุปนิสัย",
+                career: "๒. การงาน / อาชีพที่ถูกโฉลก",
+                finance: "๓. การเงิน / ทรัพย์สิน",
+                love: "๔. ความรัก / ครอบครัว",
+                luck: "๕. โชคลาภ / ลาภลอย",
+                health: "๖. สุขภาพ / ข้อควรระวัง",
+                taksha: "๗. วิเคราะห์ดวงตามหลักทักษา",
+                transit: "๘. การทำนายดวงจรในรอบหนึ่งปี"
+            };
+
+            let fullText = `=== คำพยากรณ์เลข ๗ ตัว ๔ ฐาน โดยอาจารย์พิสิษฐ์ ===\n`;
+            fullText += `เจ้าชะตา: คุณ${currentChartData.fullName} (${currentChartData.gender})\n`;
+            fullText += `ข้อมูลเกิด: ${currentChartData.birthDisplay}\n`;
+            fullText += `รหัสเลข ๗ ตัว: ${currentChartData.dayNum} - ${currentChartData.lunarMonthBase} - ${currentChartData.zodiacBase}\n`;
+            fullText += `วันจรพยากรณ์: ${currentChartData.transitDisplay} (อายุย่าง ${currentChartData.ageYang} ปี)\n\n`;
+
+            Object.keys(titles).forEach(k => {
+                fullText += `----------------------------------------\n`;
+                fullText += `${titles[k]}\n`;
+                fullText += `----------------------------------------\n`;
+                fullText += `${(currentPredictions[k] || '').replace(/\*\*/g, '')}\n\n`;
+            });
+
+            if (qaHistoryList.length > 0) {
+                fullText += `=== บันทึกถาม-ตอบเพิ่มเติม ===\n`;
+                qaHistoryList.forEach((item, idx) => {
+                    fullText += `ถาม ${idx + 1}: ${item.question}\nตอบ: ${item.answer.replace(/\*\*/g, '')}\n\n`;
+                });
+            }
+
+            copyToClipboardFallback(fullText);
+        }
+
+        function escapeHtml(unsafe) {
+            return unsafe
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>
