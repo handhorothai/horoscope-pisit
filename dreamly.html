@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>นิมิตพยากรณ์ — ทำนายฝันฟรี แม่นยำ เชื่อถือได้ | สายธรรมและสายมู</title>
-    <!-- Google Fonts: Noto Serif Thai & Sarabun -->
+    <!-- Google Fonts: IBM Plex Sans Thai & Noto Serif Thai -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Lucide Icons -->
@@ -17,165 +17,186 @@
             theme: {
                 extend: {
                     fontFamily: {
+                        sans: ['"IBM Plex Sans Thai"', 'sans-serif'],
                         serif: ['"Noto Serif Thai"', 'serif'],
-                        sans: ['"Sarabun"', 'sans-serif'],
                     },
                     colors: {
-                        gold: {
-                            100: '#FAF0D7',
-                            200: '#F2DEAA',
-                            300: '#E5C374',
-                            400: '#D4A543',
-                            500: '#B8862B',
-                            600: '#94661D',
-                            700: '#724C16',
+                        offwhite: '#F8F7F4',
+                        slateDeep: {
+                            800: '#1E293B',
+                            900: '#141824',
+                            950: '#0F172A',
                         },
-                        cream: {
-                            50: '#FDFBF7',
-                            100: '#FAF5EB',
-                            200: '#F3EAD8',
-                        },
-                        indigoThai: {
-                            800: '#2A254F',
-                            900: '#1D1938',
-                            950: '#131026',
+                        champagne: {
+                            50: '#FBF8F1',
+                            100: '#F5EFE0',
+                            200: '#EADBBA',
+                            300: '#DEC48C',
+                            400: '#C8A252',
+                            500: '#B08938',
+                            600: '#8F6D28',
                         }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 24px -4px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.03)',
+                        'float': '0 20px 50px -12px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04)',
+                        'glow': '0 0 40px -10px rgba(200, 162, 82, 0.35)',
                     }
                 }
             }
         }
     </script>
     <style>
-        /* ลวดลายพื้นหลังไทยร่วมสมัยแบบบางเบา */
-        .thai-pattern {
-            background-color: #131026;
-            background-image:
-                radial-gradient(circle at 20% 20%, rgba(212, 165, 67, 0.12) 0%, transparent 45%),
-                radial-gradient(circle at 80% 30%, rgba(148, 102, 29, 0.10) 0%, transparent 45%),
-                radial-gradient(rgba(229, 195, 116, 0.08) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 28px 28px;
+        body {
+            background-color: #F8F7F4;
+            color: #1E293B;
         }
-        .gold-divider {
-            height: 2px;
-            background: linear-gradient(90deg, transparent, #D4A543, transparent);
+        /* Smooth Ambient Blur Orbs for Hero & Donation Banner */
+        .ambient-hero {
+            background-color: #0F172A;
+            background-image:
+                radial-gradient(circle at 15% 25%, rgba(200, 162, 82, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 85% 30%, rgba(56, 78, 130, 0.22) 0%, transparent 50%),
+                radial-gradient(circle at 50% 95%, rgba(200, 162, 82, 0.08) 0%, transparent 40%);
+        }
+        /* Hairline subtle divider */
+        .hairline-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(200, 162, 82, 0.35), transparent);
+        }
+        /* Card subtle border & hover lift */
+        .bento-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(15, 23, 42, 0.06);
+            box-shadow: 0 4px 24px -4px rgba(15, 23, 42, 0.04);
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .bento-card:hover {
+            border-color: rgba(200, 162, 82, 0.35);
+            box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.07);
         }
         @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(16px); }
+            from { opacity: 0; transform: translateY(14px); }
             to { opacity: 1; transform: translateY(0); }
         }
         .animate-fade-in-up {
-            animation: fadeInUp 0.5s ease-out forwards;
+            animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
-        /* Toast notification */
         #toast {
-            transition: all 0.3s ease;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
     </style>
 </head>
-<body class="bg-cream-50 text-stone-800 font-sans antialiased selection:bg-gold-200 selection:text-indigoThai-950 overflow-x-hidden">
+<body class="bg-offwhite text-slateDeep-800 font-sans antialiased selection:bg-champagne-200 selection:text-slateDeep-950 overflow-x-hidden">
 
-    <!-- Navbar -->
-    <nav class="sticky top-0 z-40 bg-indigoThai-950/95 backdrop-blur-md border-b border-gold-500/30">
+    <!-- 1. Sticky Frosted-Glass Navbar -->
+    <nav class="sticky top-0 z-40 bg-offwhite/80 backdrop-blur-xl border-b border-slate-900/5">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
-                <a href="#top" class="flex items-center gap-2.5 group">
-                    <span class="w-9 h-9 rounded-full bg-gradient-to-br from-gold-300 to-gold-600 flex items-center justify-center text-indigoThai-950 shadow-md group-hover:scale-105 transition-transform">
+                <a href="#top" class="flex items-center gap-3 group">
+                    <span class="w-9 h-9 rounded-xl bg-slateDeep-950 text-champagne-400 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
                         <i data-lucide="moon-star" class="w-5 h-5"></i>
                     </span>
                     <div class="leading-tight">
-                        <span class="font-serif text-lg font-bold text-gold-200 block">นิมิตพยากรณ์</span>
-                        <span class="text-[11px] text-cream-100/70 block">ทำนายฝันสายธรรมและสายมู</span>
+                        <span class="font-serif text-lg font-bold text-slateDeep-950 tracking-tight block">นิมิตพยากรณ์</span>
+                        <span class="text-[11px] text-slate-500 font-medium block">ทำนายฝันสายธรรมและสายมู</span>
                     </div>
                 </a>
-                <div class="hidden md:flex items-center gap-6 text-sm font-medium text-cream-100/90">
-                    <a href="#dream-form" class="hover:text-gold-300 transition-colors">ทำนายฝัน</a>
-                    <a href="#buddhist-knowledge" class="hover:text-gold-300 transition-colors">สาเหตุที่ฝัน</a>
-                    <a href="#donation" class="bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-300 text-indigoThai-950 font-semibold px-4 py-2 rounded-full transition-all shadow-sm">
-                        ร่วมบุญสร้างเตาเผาศพ
+
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+                    <a href="#dream-form" class="hover:text-slateDeep-950 transition-colors">ทำนายฝัน</a>
+                    <a href="#buddhist-knowledge" class="hover:text-slateDeep-950 transition-colors">สาเหตุที่ฝัน</a>
+                    <a href="#loving-kindness" class="hover:text-slateDeep-950 transition-colors">แผ่เมตตา</a>
+                    <a href="#donation" class="inline-flex items-center gap-2 bg-slateDeep-950 hover:bg-slateDeep-800 text-champagne-200 text-sm font-medium px-5 py-2.5 rounded-full transition-all shadow-sm hover:-translate-y-0.5">
+                        <i data-lucide="heart-handshake" class="w-4 h-4 text-champagne-400"></i>
+                        <span>ร่วมบุญสร้างเตาเผาศพ</span>
                     </a>
                 </div>
-                <a href="#donation" class="md:hidden bg-gold-500 hover:bg-gold-400 text-indigoThai-950 text-xs font-bold px-3.5 py-2 rounded-full transition-colors">
+
+                <a href="#donation" class="md:hidden bg-slateDeep-950 text-champagne-200 text-xs font-medium px-4 py-2 rounded-full transition-colors">
                     ร่วมทำบุญ
                 </a>
             </div>
         </div>
     </nav>
 
-    <!-- 1. Hero Section -->
-    <header id="top" class="thai-pattern text-cream-50 relative overflow-hidden">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center relative z-10">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/15 border border-gold-400/40 text-gold-200 text-xs sm:text-sm font-medium mb-6">
-                <i data-lucide="sparkles" class="w-4 h-4"></i>
-                <span>บริการทำนายฝันฟรี • เชื่อถือได้ • อิงหลักพุทธศาสนาและโหราศาสตร์ไทย</span>
+    <!-- 2. Hero Section -->
+    <header id="top" class="ambient-hero text-white relative overflow-hidden">
+        <!-- Subtle Ambient Glow Circles -->
+        <div class="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 bg-champagne-400/15 rounded-full blur-3xl"></div>
+        <div class="pointer-events-none absolute bottom-0 right-1/4 w-80 h-80 bg-indigo-500/15 rounded-full blur-3xl"></div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-28 sm:pt-28 sm:pb-36 text-center relative z-10">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md text-champagne-200 text-xs sm:text-sm font-medium mb-8">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-champagne-400"></i>
+                <span>บริการทำนายฝันฟรี • แม่นยำ เชื่อถือได้ • อิงหลักพุทธศาสนา</span>
             </div>
 
-            <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-gold-100 via-gold-300 to-gold-500 leading-tight mb-5">
-                นิมิตพยากรณ์
+            <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white leading-[1.15] mb-6">
+                นิมิต<span class="text-transparent bg-clip-text bg-gradient-to-r from-champagne-200 via-champagne-400 to-champagne-200">พยากรณ์</span>
             </h1>
 
-            <p class="text-base sm:text-xl text-cream-100/90 max-w-2xl mx-auto leading-relaxed mb-8 font-light">
-                ถอดรหัสความฝันอย่างแม่นยำ พร้อมคำแนะนำในการแก้ไขและเสริมสิริมงคล<br class="hidden sm:inline">
-                ทั้ง<strong class="text-gold-300 font-semibold">แนวทางสายธรรม</strong>เพื่อความสงบแห่งจิต และ<strong class="text-gold-300 font-semibold">แนวทางสายมู</strong>เพื่อเสริมดวงชะตา
+            <p class="text-base sm:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed mb-10 font-light">
+                ถอดรหัสความฝันอย่างมีสติและลึกซึ้ง พร้อมแนวทางแก้ไข<br class="hidden sm:inline">
+                ทั้ง<strong class="text-champagne-300 font-medium">สายธรรม</strong>เพื่อความสงบของจิต และ<strong class="text-champagne-300 font-medium">สายมู</strong>เพื่อเสริมสิริมงคลในชีวิต
             </p>
 
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="#dream-form" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-300 text-indigoThai-950 font-bold px-8 py-3.5 rounded-full shadow-lg shadow-gold-500/20 transition-all hover:-translate-y-0.5 text-base">
+                <a href="#dream-form" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-champagne-400 hover:bg-champagne-300 text-slateDeep-950 font-semibold px-8 py-4 rounded-full shadow-glow transition-all hover:-translate-y-0.5 text-base">
                     <i data-lucide="wand-2" class="w-5 h-5"></i>
                     <span>เริ่มทำนายฝันฟรี</span>
                 </a>
-                <a href="#donation" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-indigoThai-800/80 hover:bg-indigoThai-800 border border-gold-400/50 text-gold-200 font-semibold px-8 py-3.5 rounded-full transition-all hover:-translate-y-0.5 text-base">
-                    <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+                <a href="#donation" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white/5 hover:bg-white/10 border border-white/15 backdrop-blur-md text-slate-100 font-medium px-8 py-4 rounded-full transition-all hover:-translate-y-0.5 text-base">
+                    <i data-lucide="heart-handshake" class="w-5 h-5 text-champagne-300"></i>
                     <span>ร่วมบุญสร้างเตาเผาศพ</span>
                 </a>
             </div>
         </div>
-        <!-- Wave Transition -->
-        <div class="w-full h-10 sm:h-14 bg-cream-50 rounded-t-[2.5rem] -mb-1 relative z-10"></div>
     </header>
 
-    <main>
-        <!-- 2. Dream Interpretation Form Section -->
-        <section id="dream-form" class="py-10 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-            <div class="text-center mb-10">
-                <span class="text-xs font-semibold tracking-widest uppercase text-gold-600">AI Dream Oracle</span>
-                <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-indigoThai-900 mt-1 mb-3">
-                    เล่าความฝันของคุณเพื่อรับคำทำนาย
-                </h2>
-                <div class="gold-divider max-w-xs mx-auto mb-3"></div>
-                <p class="text-stone-600 text-sm sm:text-base max-w-xl mx-auto">
-                    พิมพ์รายละเอียดความฝันและเลือกช่วงเวลาที่ฝัน ระบบจะวิเคราะห์ความหมายพร้อมแนะนำวิธีแก้ไขทั้งสายธรรมและสายมูให้คุณทันที
-                </p>
-            </div>
+    <main class="relative z-20 -mt-16 sm:-mt-20">
+        <!-- 3. Dream Interpretation Form Section -->
+        <section id="dream-form" class="scroll-mt-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto mb-20 sm:mb-28">
+            <!-- Floating Card -->
+            <div class="bg-white rounded-[2rem] shadow-float border border-slate-900/5 p-6 sm:p-10 md:p-12">
+                <div class="text-center mb-10">
+                    <span class="inline-block text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne-600 mb-2">Modern Dream Oracle</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-slateDeep-950 mb-3">
+                        เล่าความฝันของคุณ
+                    </h2>
+                    <p class="text-slate-500 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+                        พิมพ์รายละเอียดความฝันและเลือกช่วงเวลาที่ฝัน เพื่อรับคำทำนายพร้อมวิธีแก้ไขสายธรรมและสายมูทันที
+                    </p>
+                </div>
 
-            <!-- Form Card -->
-            <div class="bg-white rounded-3xl shadow-xl shadow-indigoThai-900/5 border border-gold-200/80 p-6 sm:p-8 md:p-10">
-                <form id="prediction-form" class="space-y-6">
+                <form id="prediction-form" class="space-y-7">
                     <!-- Dream Textarea -->
                     <div>
-                        <label for="dream-text" class="block font-serif text-base sm:text-lg font-semibold text-indigoThai-900 mb-2">
-                            1. รายละเอียดความฝัน
+                        <label for="dream-text" class="flex items-center gap-2 text-sm font-semibold text-slateDeep-950 mb-2.5">
+                            <span class="w-6 h-6 rounded-full bg-champagne-100 text-champagne-600 text-xs font-bold flex items-center justify-center">1</span>
+                            <span>รายละเอียดความฝัน</span>
                         </label>
                         <textarea
                             id="dream-text"
                             rows="4"
                             required
                             placeholder="เช่น ฝันเห็นงูใหญ่สีทองเลื้อยเข้าบ้าน หรือ ฝันว่าฟันบนหลุด 1 ซี่..."
-                            class="w-full rounded-2xl border border-gold-300/80 bg-cream-50/60 px-4 py-3.5 text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-gold-400 transition-all text-base"
+                            class="w-full rounded-2xl border border-slate-200 bg-offwhite/60 px-5 py-4 text-slateDeep-950 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-champagne-400/50 focus:border-champagne-400 focus:bg-white transition-all text-base leading-relaxed resize-none"
                         ></textarea>
 
                         <!-- Sample Dream Chips -->
-                        <div class="mt-3 flex flex-wrap items-center gap-2">
-                            <span class="text-xs text-stone-500 font-medium">ตัวอย่างความฝัน:</span>
-                            <button type="button" onclick="fillSample('ฝันเห็นงูใหญ่สีทองเลื้อยเข้ามาในบ้าน แต่ไม่ทำร้าย')" class="text-xs bg-cream-100 hover:bg-gold-100 text-indigoThai-900 border border-gold-200 px-3 py-1.5 rounded-full transition-colors cursor-pointer">
+                        <div class="mt-3.5 flex flex-wrap items-center gap-2">
+                            <span class="text-xs text-slate-400 font-medium mr-1">ตัวอย่าง:</span>
+                            <button type="button" onclick="fillSample('ฝันเห็นงูใหญ่สีทองเลื้อยเข้ามาในบ้าน แต่ไม่ทำร้าย')" class="text-xs bg-offwhite hover:bg-champagne-50 text-slate-700 hover:text-slateDeep-950 border border-slate-200/80 hover:border-champagne-300 px-3.5 py-1.5 rounded-full transition-all cursor-pointer">
                                 งูใหญ่สีทองเข้าบ้าน
                             </button>
-                            <button type="button" onclick="fillSample('ฝันว่าฟันกรามด้านบนหลุดออกมา 1 ซี่ รู้สึกตกใจมาก')" class="text-xs bg-cream-100 hover:bg-gold-100 text-indigoThai-900 border border-gold-200 px-3 py-1.5 rounded-full transition-colors cursor-pointer">
+                            <button type="button" onclick="fillSample('ฝันว่าฟันกรามด้านบนหลุดออกมา 1 ซี่ รู้สึกตกใจมาก')" class="text-xs bg-offwhite hover:bg-champagne-50 text-slate-700 hover:text-slateDeep-950 border border-slate-200/80 hover:border-champagne-300 px-3.5 py-1.5 rounded-full transition-all cursor-pointer">
                                 ฟันบนหลุด
                             </button>
-                            <button type="button" onclick="fillSample('ฝันว่าได้อุ้มช้างเผือกตัวเล็กๆ เดินอยู่กลางป่า')" class="text-xs bg-cream-100 hover:bg-gold-100 text-indigoThai-900 border border-gold-200 px-3 py-1.5 rounded-full transition-colors cursor-pointer">
+                            <button type="button" onclick="fillSample('ฝันว่าได้อุ้มช้างเผือกตัวเล็กๆ เดินอยู่กลางป่า')" class="text-xs bg-offwhite hover:bg-champagne-50 text-slate-700 hover:text-slateDeep-950 border border-slate-200/80 hover:border-champagne-300 px-3.5 py-1.5 rounded-full transition-all cursor-pointer">
                                 อุ้มช้างเผือก
                             </button>
-                            <button type="button" onclick="fillSample('ฝันว่าเดินลงไปในแม่น้ำที่ใสสะอาดและเย็นสบาย')" class="text-xs bg-cream-100 hover:bg-gold-100 text-indigoThai-900 border border-gold-200 px-3 py-1.5 rounded-full transition-colors cursor-pointer">
+                            <button type="button" onclick="fillSample('ฝันว่าเดินลงไปในแม่น้ำที่ใสสะอาดและเย็นสบาย')" class="text-xs bg-offwhite hover:bg-champagne-50 text-slate-700 hover:text-slateDeep-950 border border-slate-200/80 hover:border-champagne-300 px-3.5 py-1.5 rounded-full transition-all cursor-pointer">
                                 แม่น้ำใสสะอาด
                             </button>
                         </div>
@@ -183,29 +204,33 @@
 
                     <!-- Dream Time Select -->
                     <div>
-                        <label for="dream-time" class="block font-serif text-base sm:text-lg font-semibold text-indigoThai-900 mb-2">
-                            2. ช่วงเวลาที่ฝัน
+                        <label for="dream-time" class="flex items-center gap-2 text-sm font-semibold text-slateDeep-950 mb-2.5">
+                            <span class="w-6 h-6 rounded-full bg-champagne-100 text-champagne-600 text-xs font-bold flex items-center justify-center">2</span>
+                            <span>ช่วงเวลาที่ฝัน</span>
                         </label>
-                        <select
-                            id="dream-time"
-                            onchange="updateTimeMeaning()"
-                            class="w-full rounded-2xl border border-gold-300/80 bg-cream-50/60 px-4 py-3.5 text-stone-800 focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-gold-400 transition-all text-base cursor-pointer"
-                        >
-                            <option value="dawn">ฝันเช้ามืด (02.00 – 06.00 น.)</option>
-                            <option value="midnight">ฝันยามดึก (22.00 – 02.00 น.)</option>
-                            <option value="evening">ฝันหัวค่ำ (18.00 – 22.00 น.)</option>
-                            <option value="daytime">ฝันกลางวัน (06.00 – 18.00 น.)</option>
-                            <option value="unknown">จำเวลาไม่ได้แน่ชัด</option>
-                        </select>
+                        <div class="relative">
+                            <select
+                                id="dream-time"
+                                onchange="updateTimeMeaning()"
+                                class="w-full appearance-none rounded-2xl border border-slate-200 bg-offwhite/60 px-5 py-4 pr-12 text-slateDeep-950 focus:outline-none focus:ring-2 focus:ring-champagne-400/50 focus:border-champagne-400 focus:bg-white transition-all text-base cursor-pointer"
+                            >
+                                <option value="dawn">ฝันเช้ามืด (02.00 – 06.00 น.)</option>
+                                <option value="midnight">ฝันยามดึก (22.00 – 02.00 น.)</option>
+                                <option value="evening">ฝันหัวค่ำ (18.00 – 22.00 น.)</option>
+                                <option value="daytime">ฝันกลางวัน (06.00 – 18.00 น.)</option>
+                                <option value="unknown">จำเวลาไม่ได้แน่ชัด</option>
+                            </select>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2"></i>
+                        </div>
 
                         <!-- Dynamic Time Meaning Box -->
-                        <div id="time-meaning-box" class="mt-3 rounded-2xl bg-indigoThai-900/5 border border-indigoThai-900/10 p-3.5 flex items-start gap-3">
-                            <span class="w-8 h-8 rounded-full bg-gold-100 text-gold-700 flex items-center justify-center shrink-0 mt-0.5">
+                        <div id="time-meaning-box" class="mt-3.5 rounded-2xl bg-champagne-50/70 border border-champagne-200/70 p-4 flex items-start gap-3.5">
+                            <span class="w-8 h-8 rounded-xl bg-white text-champagne-600 shadow-sm flex items-center justify-center shrink-0 mt-0.5 border border-champagne-200/50">
                                 <i data-lucide="clock" class="w-4 h-4"></i>
                             </span>
                             <div class="text-sm leading-relaxed">
-                                <span id="time-meaning-title" class="font-semibold text-indigoThai-900 block">ความหมายตามความเชื่อไทย: ฝันเช้ามืด (02.00 – 06.00 น.)</span>
-                                <span id="time-meaning-desc" class="text-stone-600">มักเป็นความฝันที่เกิดจากบุพนิมิตหรือเทพสังหรณ์ มีโอกาสเกิดขึ้นจริงค่อนข้างสูง และมักส่งผลภายใน 3–15 วัน</span>
+                                <span id="time-meaning-title" class="font-semibold text-slateDeep-950 block">ความหมายตามความเชื่อไทย: ฝันเช้ามืด (02.00 – 06.00 น.)</span>
+                                <span id="time-meaning-desc" class="text-slate-600">มักเป็นความฝันที่เกิดจากบุพนิมิตหรือเทพสังหรณ์ มีโอกาสเกิดขึ้นจริงค่อนข้างสูง และมักส่งผลภายใน 3–15 วัน</span>
                             </div>
                         </div>
                     </div>
@@ -214,78 +239,74 @@
                     <button
                         type="submit"
                         id="submit-btn"
-                        class="w-full bg-gradient-to-r from-indigoThai-900 via-indigoThai-800 to-indigoThai-900 hover:from-indigoThai-800 hover:to-indigoThai-900 text-gold-200 font-bold text-base sm:text-lg py-4 rounded-2xl shadow-lg transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2.5 cursor-pointer"
+                        class="w-full bg-slateDeep-950 hover:bg-slateDeep-800 text-champagne-200 font-semibold text-base sm:text-lg py-4 rounded-2xl shadow-lg shadow-slate-900/10 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2.5 cursor-pointer"
                     >
-                        <i data-lucide="sparkles" class="w-5 h-5 text-gold-300"></i>
+                        <i data-lucide="sparkles" class="w-5 h-5 text-champagne-400"></i>
                         <span>ทำนายฝันและรับวิธีแก้ไข</span>
                     </button>
                 </form>
 
-                <!-- Error Message Box (No alert()) -->
-                <div id="error-box" class="hidden mt-6 rounded-2xl bg-red-50 border border-red-200 p-4 text-red-800 text-sm flex items-start gap-3">
-                    <i data-lucide="alert-circle" class="w-5 h-5 shrink-0 mt-0.5"></i>
-                    <span id="error-text">เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง</span>
-                </div>
-
                 <!-- Loading State -->
-                <div id="loading-box" class="hidden mt-8 py-8 text-center">
-                    <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-gold-100 text-gold-600 mb-3 animate-pulse">
+                <div id="loading-box" class="hidden mt-10 py-10 text-center">
+                    <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-champagne-50 border border-champagne-200 text-champagne-500 mb-4">
                         <i data-lucide="moon-star" class="w-7 h-7 animate-spin"></i>
                     </div>
-                    <p class="font-serif text-lg font-semibold text-indigoThai-900">กำลังวิเคราะห์นิมิตความฝันของคุณ...</p>
-                    <p class="text-sm text-stone-500 mt-1">โปรดรอสักครู่ ระบบกำลังเรียบเรียงคำทำนายและแนวทางแก้ไข</p>
+                    <p class="font-serif text-lg font-semibold text-slateDeep-950">กำลังวิเคราะห์นิมิตความฝันของคุณ...</p>
+                    <p class="text-sm text-slate-500 mt-1">ระบบกำลังเรียบเรียงคำทำนายและแนวทางแก้ไข</p>
                 </div>
 
-                <!-- Prediction Results (3 Clear Sections) -->
+                <!-- Prediction Results (3 Clear Bento Sections) -->
                 <div id="result-container" class="hidden mt-10 space-y-6 animate-fade-in-up">
-                    <div class="gold-divider"></div>
-                    <div class="text-center">
-                        <span class="inline-block px-3.5 py-1 rounded-full bg-gold-100 text-gold-700 text-xs font-semibold mb-2">ผลการพยากรณ์นิมิต</span>
-                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-indigoThai-900">คำทำนายความฝันของคุณ</h3>
+                    <div class="hairline-divider"></div>
+                    <div class="text-center pt-2">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-champagne-100 text-champagne-600 text-xs font-semibold mb-2">ผลการพยากรณ์นิมิต</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-slateDeep-950">คำทำนายความฝันของคุณ</h3>
                     </div>
 
                     <!-- 1. Overall Interpretation -->
-                    <div class="rounded-2xl bg-cream-100/80 border border-gold-300/70 p-5 sm:p-6">
-                        <div class="flex items-center gap-2.5 mb-3">
-                            <span class="w-9 h-9 rounded-xl bg-gold-500/20 text-gold-700 flex items-center justify-center">
+                    <div class="rounded-2xl bg-offwhite border border-slate-200/80 p-6 sm:p-7">
+                        <div class="flex items-center gap-3 mb-3.5">
+                            <span class="w-9 h-9 rounded-xl bg-champagne-100 text-champagne-600 flex items-center justify-center">
                                 <i data-lucide="book-open" class="w-5 h-5"></i>
                             </span>
-                            <h4 class="font-serif text-lg font-bold text-indigoThai-900">1. คำทำนายโดยรวม</h4>
+                            <h4 class="font-serif text-lg font-bold text-slateDeep-950">1. คำทำนายโดยรวม</h4>
                         </div>
-                        <p id="res-overall" class="text-stone-700 leading-relaxed text-sm sm:text-base whitespace-pre-line"></p>
+                        <p id="res-overall" class="text-slate-700 leading-relaxed text-sm sm:text-base whitespace-pre-line"></p>
                     </div>
 
+                    <!-- 2. Dhamma & 3. Mu Grid -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        <!-- 2. Dhamma Approach -->
-                        <div class="rounded-2xl bg-emerald-50/70 border border-emerald-200/80 p-5 sm:p-6">
-                            <div class="flex items-center gap-2.5 mb-3">
-                                <span class="w-9 h-9 rounded-xl bg-emerald-600/15 text-emerald-800 flex items-center justify-center">
+                        <!-- Dhamma Approach -->
+                        <div class="rounded-2xl bg-emerald-50/50 border border-emerald-200/70 p-6">
+                            <div class="flex items-center gap-3 mb-3.5">
+                                <span class="w-9 h-9 rounded-xl bg-white text-emerald-700 shadow-sm border border-emerald-100 flex items-center justify-center">
                                     <i data-lucide="flower-2" class="w-5 h-5"></i>
                                 </span>
                                 <h4 class="font-serif text-lg font-bold text-emerald-950">2. แนวทางแก้ไขสายธรรม</h4>
                             </div>
-                            <p id="res-dhamma" class="text-stone-700 leading-relaxed text-sm sm:text-base whitespace-pre-line"></p>
+                            <p id="res-dhamma" class="text-slate-700 leading-relaxed text-sm sm:text-base whitespace-pre-line"></p>
                         </div>
 
-                        <!-- 3. Mu Approach -->
-                        <div class="rounded-2xl bg-indigoThai-900/5 border border-indigoThai-900/15 p-5 sm:p-6 flex flex-col">
-                            <div class="flex items-center gap-2.5 mb-3">
-                                <span class="w-9 h-9 rounded-xl bg-indigoThai-900/10 text-indigoThai-900 flex items-center justify-center">
+                        <!-- Mu Approach -->
+                        <div class="rounded-2xl bg-slateDeep-950 text-slate-100 p-6 flex flex-col relative overflow-hidden">
+                            <div class="pointer-events-none absolute -top-10 -right-10 w-32 h-32 bg-champagne-400/15 rounded-full blur-2xl"></div>
+                            <div class="flex items-center gap-3 mb-3.5 relative z-10">
+                                <span class="w-9 h-9 rounded-xl bg-white/10 text-champagne-300 flex items-center justify-center">
                                     <i data-lucide="flame" class="w-5 h-5"></i>
                                 </span>
-                                <h4 class="font-serif text-lg font-bold text-indigoThai-900">3. แนวทางแก้ไขสายมู</h4>
+                                <h4 class="font-serif text-lg font-bold text-white">3. แนวทางแก้ไขสายมู</h4>
                             </div>
-                            <p id="res-mu" class="text-stone-700 leading-relaxed text-sm sm:text-base whitespace-pre-line flex-1"></p>
+                            <p id="res-mu" class="text-slate-300 leading-relaxed text-sm sm:text-base whitespace-pre-line flex-1 relative z-10"></p>
 
                             <!-- Lucky Color & Lucky Numbers -->
-                            <div class="mt-5 pt-4 border-t border-indigoThai-900/10 grid grid-cols-2 gap-3">
-                                <div class="bg-white rounded-xl p-3 border border-gold-200/80 text-center">
-                                    <span class="text-[11px] text-stone-500 block mb-0.5">สีมงคลเสริมดวง</span>
-                                    <span id="res-color" class="font-serif font-bold text-indigoThai-900 text-sm sm:text-base">-</span>
+                            <div class="mt-6 pt-4 border-t border-white/10 grid grid-cols-2 gap-3 relative z-10">
+                                <div class="bg-white/5 backdrop-blur-sm rounded-xl p-3 border border-white/10 text-center">
+                                    <span class="text-[11px] text-slate-400 block mb-0.5">สีมงคลเสริมดวง</span>
+                                    <span id="res-color" class="font-medium text-white text-sm">-</span>
                                 </div>
-                                <div class="bg-white rounded-xl p-3 border border-gold-200/80 text-center">
-                                    <span class="text-[11px] text-stone-500 block mb-0.5">เลขมงคลประจำฝัน</span>
-                                    <span id="res-numbers" class="font-serif font-bold text-gold-600 text-sm sm:text-base tracking-wider">-</span>
+                                <div class="bg-white/5 backdrop-blur-sm rounded-xl p-3 border border-white/10 text-center">
+                                    <span class="text-[11px] text-slate-400 block mb-0.5">เลขมงคลประจำฝัน</span>
+                                    <span id="res-numbers" class="font-serif font-bold text-champagne-300 text-sm sm:text-base tracking-wider">-</span>
                                 </div>
                             </div>
                         </div>
@@ -293,81 +314,301 @@
 
                     <!-- Source Reference Note -->
                     <div class="text-center pt-2">
-                        <p id="res-source" class="text-xs text-stone-500 bg-cream-100/70 inline-block px-4 py-2 rounded-full border border-gold-200/60">
-                            อ้างอิงแนวทาง: ตำราพรหมชาติและตำราทำนายฝันไทยโบราณ ผสานหลักพุทธศาสนา (พระธรรมปิฎก / สาเหตุแห่งความฝัน 4 ประการ)
+                        <p id="res-source" class="text-xs text-slate-500 bg-offwhite inline-block px-4 py-2 rounded-full border border-slate-200/80">
+                            อ้างอิงแนวทาง: ตำราพรหมชาติและตำราทำนายฝันไทยโบราณ ผสานหลักพุทธศาสนา (สาเหตุแห่งความฝัน 4 ประการ)
                         </p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 4. Merit & Donation Section -->
-        <section id="donation" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-            <div class="bg-white rounded-[2rem] shadow-2xl shadow-indigoThai-900/10 border-2 border-gold-300/60 overflow-hidden">
-                <!-- Donation Header Banner -->
-                <div class="thai-pattern px-6 sm:px-10 py-10 text-center text-cream-50">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/20 border border-gold-400/50 text-gold-200 text-xs sm:text-sm font-medium mb-4">
-                        <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+        <!-- 4. Buddhist Causes of Dreams (#buddhist-knowledge) - Bento Grid -->
+        <section id="buddhist-knowledge" class="scroll-mt-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto mb-20 sm:mb-28">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="inline-block text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne-600 mb-2">Buddhist Wisdom</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-slateDeep-950">
+                        สาเหตุที่ฝัน ตามหลักพุทธศาสนา
+                    </h2>
+                </div>
+                <p class="text-slate-500 text-sm sm:text-base max-w-md leading-relaxed">
+                    พระอรรถกถาจารย์จำแนกมูลเหตุของการเกิดความฝัน (สุบินนิมิต) ไว้ 4 ประการ เพื่อให้เราเข้าใจความฝันด้วยปัญญาและไม่ประมาท
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Card 1 -->
+                <div class="bento-card rounded-3xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 border border-amber-200/60 flex items-center justify-center mb-5">
+                            <i data-lucide="thermometer" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-400">01</span>
+                        <h3 class="font-serif text-xl font-bold text-slateDeep-950 mt-0.5 mb-2.5">ธาตุกำเริบ</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            เกิดจากธาตุในร่างกายไม่สมดุล เช่น รับประทานอาหารมากเกินไป เจ็บป่วย หรือพักผ่อนไม่เพียงพอ
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100">
+                        <span class="text-xs font-medium text-amber-800 bg-amber-50 px-3 py-1.5 rounded-full inline-block">
+                            มักไม่แม่นยำ / ไม่เป็นจริง
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bento-card rounded-3xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slateDeep-900 border border-slate-200/60 flex items-center justify-center mb-5">
+                            <i data-lucide="brain" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-400">02</span>
+                        <h3 class="font-serif text-xl font-bold text-slateDeep-950 mt-0.5 mb-2.5">จิตอาวรณ์</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            เกิดจากความจดจ่อ คิดคำนึง หรือผูกพันกับเรื่องราวที่พบเจอในตอนกลางวันจนเก็บไปฝัน
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100">
+                        <span class="text-xs font-medium text-slate-700 bg-slate-100 px-3 py-1.5 rounded-full inline-block">
+                            เป็นภาพสะท้อนของจิตใจ
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bento-card rounded-3xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 border border-emerald-200/60 flex items-center justify-center mb-5">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-400">03</span>
+                        <h3 class="font-serif text-xl font-bold text-slateDeep-950 mt-0.5 mb-2.5">เทพสังหรณ์</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            เกิดจากเทวดาหรือสิ่งศักดิ์สิทธิ์ดลบันดาลให้เห็นนิมิต เพื่อตักเตือนหรือบอกข่าวดีล่วงหน้า
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100">
+                        <span class="text-xs font-medium text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-full inline-block">
+                            มีโอกาสเป็นจริงสูง
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bento-card rounded-3xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-champagne-50 text-champagne-600 border border-champagne-200/70 flex items-center justify-center mb-5">
+                            <i data-lucide="sun" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-400">04</span>
+                        <h3 class="font-serif text-xl font-bold text-slateDeep-950 mt-0.5 mb-2.5">บุพนิมิต</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            เกิดจากอำนาจกรรมเก่าและกุศลกรรมที่เคยทำไว้ ส่งสัญญาณล่วงหน้าถึงเหตุการณ์ที่จะเกิดขึ้น
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100">
+                        <span class="text-xs font-medium text-champagne-600 bg-champagne-50 px-3 py-1.5 rounded-full inline-block">
+                            มักฝันช่วง 02.00–06.00 น.
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4.5 Loving-Kindness Chants Section (#loving-kindness) -->
+        <section id="loving-kindness" class="scroll-mt-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto mb-20 sm:mb-28">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="inline-block text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne-600 mb-2">Mindful Chanting</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-slateDeep-950">
+                        บทแผ่เมตตา
+                    </h2>
+                </div>
+                <p class="text-slate-500 text-sm sm:text-base max-w-md leading-relaxed">
+                    สวดแผ่เมตตาเพื่อปรับใจให้สงบผ่องใส ลดความกังวลหลังตื่นนอน และส่งความปรารถนาดีให้ตนเองและสรรพสัตว์
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Card 1: บทแผ่เมตตาให้ตนเอง -->
+                <article class="bento-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-4 mb-6 pb-4 border-b border-slate-100">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-2xl bg-champagne-50 text-champagne-600 border border-champagne-200/70 flex items-center justify-center shrink-0">
+                                    <i data-lucide="heart" class="w-5 h-5"></i>
+                                </span>
+                                <div>
+                                    <span class="text-[11px] font-semibold text-champagne-600 block">01 • METTA FOR ONESELF</span>
+                                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-slateDeep-950">บทแผ่เมตตาให้ตนเอง</h3>
+                                </div>
+                            </div>
+                            <button
+                                type="button"
+                                onclick="copyChantText('self')"
+                                class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-slateDeep-950 bg-offwhite hover:bg-champagne-50 border border-slate-200/80 hover:border-champagne-300 px-3.5 py-2 rounded-full transition-all cursor-pointer shrink-0"
+                            >
+                                <i data-lucide="copy" class="w-3.5 h-3.5 text-champagne-600"></i>
+                                <span>คัดลอกบทสวด</span>
+                            </button>
+                        </div>
+
+                        <div class="space-y-4 text-sm sm:text-base leading-relaxed">
+                            <div class="rounded-2xl bg-offwhite/80 p-4 border border-slate-100">
+                                <p class="font-serif font-semibold text-slateDeep-950">อะหัง สุขิโต โหมิ,</p>
+                                <p class="text-slate-600 mt-1">ขอให้ข้าพเจ้ามีความสุข ;</p>
+                            </div>
+
+                            <div class="rounded-2xl bg-offwhite/80 p-4 border border-slate-100">
+                                <p class="font-serif font-semibold text-slateDeep-950">นิททุกโข โหมิ,</p>
+                                <p class="text-slate-600 mt-1">ปราศจากความทุกข์ ;</p>
+                            </div>
+
+                            <div class="rounded-2xl bg-offwhite/80 p-4 border border-slate-100">
+                                <p class="font-serif font-semibold text-slateDeep-950">อะเวโร โหมิ,</p>
+                                <p class="text-slate-600 mt-1">ปราศจากเวร ;</p>
+                            </div>
+
+                            <div class="rounded-2xl bg-offwhite/80 p-4 border border-slate-100">
+                                <p class="font-serif font-semibold text-slateDeep-950">อัพ๎ยาปัชโฌ โหมิ,</p>
+                                <p class="text-slate-600 mt-1">ปราศจากอุปสรรคอันตราย และความเบียดเบียนทั้งปวง ;</p>
+                            </div>
+
+                            <div class="rounded-2xl bg-offwhite/80 p-4 border border-slate-100">
+                                <p class="font-serif font-semibold text-slateDeep-950">อะนีโฆ โหมิ,</p>
+                                <p class="text-slate-600 mt-1">ปราศจากความทุกข์กาย ทุกข์ใจ ;</p>
+                            </div>
+
+                            <div class="rounded-2xl bg-champagne-50/70 p-4 border border-champagne-200/70">
+                                <p class="font-serif font-semibold text-slateDeep-950">สุขี อัตตานัง ปะริหะรามิ.</p>
+                                <p class="text-slate-700 mt-1">มีความสุขกาย สุขใจ รักษาตน<br>ให้รอดพ้นจากทุกข์ภัยทั้งสิ้นเถิด.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: บทแผ่เมตตาให้สรรพสัตว์ -->
+                <article class="bento-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-4 mb-6 pb-4 border-b border-slate-100">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-700 border border-emerald-200/70 flex items-center justify-center shrink-0">
+                                    <i data-lucide="globe" class="w-5 h-5"></i>
+                                </span>
+                                <div>
+                                    <span class="text-[11px] font-semibold text-emerald-700 block">02 • METTA FOR ALL BEINGS</span>
+                                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-slateDeep-950">บทแผ่เมตตาให้สรรพสัตว์</h3>
+                                </div>
+                            </div>
+                            <button
+                                type="button"
+                                onclick="copyChantText('all')"
+                                class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-slateDeep-950 bg-offwhite hover:bg-champagne-50 border border-slate-200/80 hover:border-champagne-300 px-3.5 py-2 rounded-full transition-all cursor-pointer shrink-0"
+                            >
+                                <i data-lucide="copy" class="w-3.5 h-3.5 text-champagne-600"></i>
+                                <span>คัดลอกบทสวด</span>
+                            </button>
+                        </div>
+
+                        <div class="space-y-4 text-sm sm:text-base leading-relaxed">
+                            <div class="rounded-2xl bg-offwhite/80 p-4 border border-slate-100">
+                                <p class="font-serif font-semibold text-slateDeep-950">สัพเพ สัตตา,</p>
+                                <p class="text-slate-600 mt-1">สัตว์ทั้งหลายที่เป็นเพื่อนทุกข์<br>เกิด แก่ เจ็บ ตาย ด้วยกันทั้งหมดทั้งสิ้น ;</p>
+                            </div>
+
+                            <div class="rounded-2xl bg-offwhite/80 p-4 border border-slate-100">
+                                <p class="font-serif font-semibold text-slateDeep-950">อะเวรา โหนตุ,</p>
+                                <p class="text-slate-600 mt-1">จงเป็นสุขเป็นสุขเถิด<br>อย่าได้มีเวรต่อกันและกันเลย ;</p>
+                            </div>
+
+                            <div class="rounded-2xl bg-offwhite/80 p-4 border border-slate-100">
+                                <p class="font-serif font-semibold text-slateDeep-950">อัพ๎ยาปัชฌา โหนตุ,</p>
+                                <p class="text-slate-600 mt-1">จงเป็นสุขเป็นสุขเถิด<br>อย่าได้พยาบาทเบียดเบียนซึ่งกันและกันเลย ;</p>
+                            </div>
+
+                            <div class="rounded-2xl bg-offwhite/80 p-4 border border-slate-100">
+                                <p class="font-serif font-semibold text-slateDeep-950">อะนีฆา โหนตุ,</p>
+                                <p class="text-slate-600 mt-1">จงเป็นสุขเป็นสุขเถิด<br>อย่าได้มีความทุกข์กายทุกข์ใจเลย ;</p>
+                            </div>
+
+                            <div class="rounded-2xl bg-emerald-50/60 p-4 border border-emerald-200/70">
+                                <p class="font-serif font-semibold text-slateDeep-950">สุขี อัตตานัง ปะริหะรันตุ.</p>
+                                <p class="text-slate-700 mt-1">จงมีความสุขกายสุขใจ<br>รักษาตนให้รอดพ้นจากทุกข์ภัยทั้งสิ้นเถิด.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 5. Merit & Donation Section (#donation) -->
+        <section id="donation" class="scroll-mt-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto mb-20 sm:mb-28">
+            <div class="bg-white rounded-[2.25rem] shadow-float border border-slate-900/5 overflow-hidden">
+                <!-- Header Banner -->
+                <div class="ambient-hero px-6 sm:px-12 py-12 text-center text-white relative">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-champagne-200 text-xs sm:text-sm font-medium mb-4">
+                        <i data-lucide="heart-handshake" class="w-4 h-4 text-champagne-400"></i>
                         <span>สะพานบุญสร้างมหากุศล • เสริมสิริมงคลแก้ฝันร้าย</span>
                     </div>
-                    <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-gold-200 leading-snug mb-3">
+                    <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-white leading-snug mb-3">
                         เชิญชวนบอกบุญ บริจาคสร้างเตาเผาศพ
                     </h2>
-                    <p class="text-sm sm:text-base text-cream-100/90 max-w-2xl mx-auto leading-relaxed">
-                        ณ <strong>เมรุสถานป่าช้าโนนขุมคำ</strong> ต.นาตงวัฒนา อ.โพนนาแก้ว จ.สกลนคร<br>
-                        <span class="text-gold-300">(ป่าช้า 4 หมู่บ้าน: บุ่งใหญ่ บุ่งน้อย ดอนดู่ บุ่งวัฒนา)</span>
+                    <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                        ณ <strong class="text-white">เมรุสถานป่าช้าโนนขุมคำ</strong> ต.นาตงวัฒนา อ.โพนนาแก้ว จ.สกลนคร<br>
+                        <span class="text-champagne-300">(ป่าช้า 4 หมู่บ้าน: บุ่งใหญ่ บุ่งน้อย ดอนดู่ บุ่งวัฒนา)</span>
                     </p>
                 </div>
 
-                <div class="p-6 sm:p-10">
-                    <!-- Top Grid: Poster Image + Bank Account Card -->
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
-                        <!-- Prominent Donation Poster (1796884907238.jpg) -->
-                        <div class="lg:col-span-6">
-                            <figure onclick="openLightbox('1796884907238.jpg', 'โปสเตอร์บอกบุญสร้างเตาเผาศพ เมรุสถานป่าช้าโนนขุมคำ จ.สกลนคร')" class="group cursor-pointer rounded-2xl overflow-hidden border-2 border-gold-300/80 shadow-lg bg-cream-50">
+                <div class="p-6 sm:p-10 md:p-12">
+                    <!-- Top Grid: Poster + Bank Account -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-14">
+                        <!-- Poster Image -->
+                        <div class="lg:col-span-5">
+                            <figure onclick="openLightbox('1796884907238.jpg', 'ตัวอย่างเตาเผาศพและรายละเอียดร่วมบุญ เมรุสถานป่าช้าโนนขุมคำ')" class="group cursor-pointer rounded-3xl overflow-hidden border border-slate-200/80 shadow-soft bg-offwhite">
                                 <div class="relative overflow-hidden">
                                     <img
                                         src="1796884907238.jpg"
-                                        alt="โปสเตอร์บอกบุญและตัวอย่างเตาเผาศพ เมรุสถานป่าช้าโนนขุมคำ ต.นาตงวัฒนา อ.โพนนาแก้ว จ.สกลนคร"
-                                        onerror="this.onerror=null;this.src='https://placehold.co/600x800/FAF5EB/825414?text=เตาเผาศพ+เมรุสถานป่าช้าโนนขุมคำ';"
-                                        class="w-full h-auto max-h-[540px] object-contain mx-auto bg-indigoThai-950/5 group-hover:scale-[1.02] transition-transform duration-500"
+                                        alt="ตัวอย่างเตาเผาศพและรายละเอียดร่วมบุญ เมรุสถานป่าช้าโนนขุมคำ"
+                                        onerror="this.onerror=null;this.src='https://placehold.co/600x800/F8F7F4/8F6D28?text=เตาเผาศพ+เมรุสถานป่าช้าโนนขุมคำ';"
+                                        class="w-full h-auto max-h-[500px] object-contain mx-auto group-hover:scale-[1.02] transition-transform duration-500"
                                     >
-                                    <div class="absolute bottom-3 right-3 bg-indigoThai-950/80 text-gold-200 text-xs px-3 py-1.5 rounded-full inline-flex items-center gap-1.5 shadow">
-                                        <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i> แตะเพื่อดูภาพขยาย
+                                    <div class="absolute bottom-3 right-3 bg-slateDeep-950/80 backdrop-blur-sm text-champagne-200 text-xs px-3 py-1.5 rounded-full inline-flex items-center gap-1.5">
+                                        <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i> ขยายภาพ
                                     </div>
                                 </div>
-                                <figcaption class="bg-cream-100 py-2.5 px-4 text-center text-xs sm:text-sm font-medium text-indigoThai-900">
-                                    ตัวอย่างเตาเผาศพและรายละเอียดร่วมบุญ เมรุสถานป่าช้าโนนขุมคำ
+                                <figcaption class="bg-white py-3 px-4 text-center text-xs font-medium text-slate-600 border-t border-slate-100">
+                                    โปสเตอร์บอกบุญสร้างเตาเผาศพ เมรุสถานป่าช้าโนนขุมคำ
                                 </figcaption>
                             </figure>
                         </div>
 
-                        <!-- Bank Account Info & Merit Message -->
-                        <div class="lg:col-span-6 space-y-6">
-                            <div class="space-y-3 text-center lg:text-left">
-                                <h3 class="font-serif text-xl sm:text-2xl font-bold text-indigoThai-900">
-                                    ร่วมเป็นเจ้าภาพตามกำลังศรัทธา
+                        <!-- Bank Account Card & Message -->
+                        <div class="lg:col-span-7 space-y-6">
+                            <div class="space-y-3">
+                                <span class="text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne-600">ร่วมเป็นเจ้าภาพตามกำลังศรัทธา</span>
+                                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-slateDeep-950">
+                                    ส่งต่อกุศลอันยิ่งใหญ่ เพื่อชุมชน
                                 </h3>
-                                <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+                                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
                                     อานิสงส์แห่งการร่วมบุญสร้างเตาเผาศพ เชื่อกันว่าเป็นการช่วยปลดเปลื้องทุกข์และส่งดวงวิญญาณผู้ล่วงลับสู่สุคติ เป็นการสะเดาะเคราะห์ เสริมดวงชะตา และเปลี่ยนฝันร้ายให้กลายเป็นดี เกิดความร่มเย็นเป็นสุขแก่ตนเองและครอบครัว
                                 </p>
                             </div>
 
-                            <!-- Bank Account Card -->
-                            <div class="rounded-2xl bg-gradient-to-br from-sky-50 via-white to-gold-100/50 border-2 border-sky-300/80 p-6 shadow-md">
-                                <div class="flex items-center gap-3 mb-4">
-                                    <div class="w-11 h-11 rounded-xl bg-sky-500 text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0">
+                            <!-- Clean Modern Bank Card -->
+                            <div class="rounded-3xl bg-offwhite border border-slate-200/80 p-6 sm:p-8 shadow-soft">
+                                <div class="flex items-center gap-4 mb-6">
+                                    <div class="w-12 h-12 rounded-2xl bg-[#00A9F4] text-white flex items-center justify-center font-bold text-xs shadow-sm shrink-0">
                                         กรุงไทย
                                     </div>
                                     <div>
-                                        <span class="text-xs text-stone-500 block">ช่องทางการร่วมทำบุญ (ธนาคารกรุงไทย)</span>
-                                        <span class="font-serif font-bold text-indigoThai-900 text-base sm:text-lg">ชื่อบัญชี : ฌาปนสถานโนนขุมคำ</span>
+                                        <span class="text-xs text-slate-500 block">ธนาคารกรุงไทย (Krungthai Bank)</span>
+                                        <span class="font-serif font-bold text-slateDeep-950 text-lg">ฌาปนสถานโนนขุมคำ</span>
                                     </div>
                                 </div>
 
-                                <div class="bg-white rounded-xl border border-sky-200 p-4 text-center mb-4">
-                                    <span class="text-xs text-stone-500 block mb-1">เลขที่บัญชี</span>
-                                    <span id="bank-account-number" class="font-serif text-2xl sm:text-3xl font-bold text-sky-700 tracking-wider select-all">
+                                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 text-center mb-5">
+                                    <span class="text-xs text-slate-400 block mb-1">เลขที่บัญชี</span>
+                                    <span id="bank-account-number" class="font-serif text-3xl sm:text-4xl font-bold text-slateDeep-950 tracking-wider select-all">
                                         662-4-89257-9
                                     </span>
                                 </div>
@@ -375,540 +616,151 @@
                                 <button
                                     type="button"
                                     onclick="copyBankAccount()"
-                                    class="w-full bg-sky-600 hover:bg-sky-700 text-white font-semibold py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-sm cursor-pointer"
+                                    class="w-full bg-slateDeep-950 hover:bg-slateDeep-800 text-white font-medium py-4 px-5 rounded-2xl flex items-center justify-center gap-2.5 transition-all hover:-translate-y-0.5 cursor-pointer shadow-sm"
                                 >
-                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                    <i data-lucide="copy" class="w-4 h-4 text-champagne-400"></i>
                                     <span>คัดลอกเลขบัญชี 662-4-89257-9</span>
                                 </button>
                             </div>
 
-                            <!-- Quick Info Box -->
-                            <div class="rounded-2xl bg-cream-100/80 border border-gold-200 p-4 flex items-start gap-3 text-sm text-stone-700">
-                                <i data-lucide="map-pin" class="w-5 h-5 text-gold-600 shrink-0 mt-0.5"></i>
-                                <div>
-                                    <strong class="text-indigoThai-900 block">สถานที่ตั้ง</strong>
-                                    เมรุสถานป่าช้าโนนขุมคำ (ป่าช้า 4 หมู่บ้าน: บุ่งใหญ่ บุ่งน้อย ดอนดู่ บุ่งวัฒนา) ต.นาตงวัฒนา อ.โพนนาแก้ว จ.สกลนคร
-                                </div>
+                            <div class="flex items-start gap-3 text-sm text-slate-500 px-1">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-champagne-600 shrink-0 mt-1"></i>
+                                <span>เมรุสถานป่าช้าโนนขุมคำ (ป่าช้า 4 หมู่บ้าน: บุ่งใหญ่ บุ่งน้อย ดอนดู่ บุ่งวัฒนา) ต.นาตงวัฒนา อ.โพนนาแก้ว จ.สกลนคร</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Photo Gallery Section -->
-                    <div class="mb-12">
-                        <div class="text-center mb-6">
-                            <span class="text-xs font-semibold tracking-widest uppercase text-gold-600">ภาพสถานที่จริง</span>
-                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-indigoThai-900 mt-1">
+                    <div class="hairline-divider mb-12"></div>
+
+                    <!-- Bento Photo Gallery (3 Real Place Photos) -->
+                    <div class="mb-14">
+                        <div class="text-center mb-8">
+                            <span class="text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne-600">ภาพสถานที่จริง</span>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-slateDeep-950 mt-1">
                                 เมรุสถานป่าช้าโนนขุมคำ และสภาพปัจจุบัน
                             </h3>
-                            <p class="text-xs sm:text-sm text-stone-500 mt-1">แตะหรือคลิกที่รูปภาพเพื่อดูภาพขยายขนาดใหญ่</p>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1.5">แตะที่รูปภาพเพื่อดูขนาดใหญ่</p>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
-                            <!-- Photo 1: เมรุสถานป่าช้าโนนขุมคำ_2.jpg -->
-                            <figure onclick="openLightbox('เมรุสถานป่าช้าโนนขุมคำ_2.jpg', 'เมรุสถานป่าช้าโนนขุมคำ ต.นาตงวัฒนา อ.โพนนาแก้ว จ.สกลนคร')" class="group cursor-pointer rounded-2xl overflow-hidden bg-white border border-gold-200/80 shadow-sm hover:shadow-lg transition-all">
-                                <div class="relative aspect-[4/3] overflow-hidden bg-stone-100">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                            <!-- Photo 1: ศาลาไทยวิจิตรกลางแสงสนธยา.png -->
+                            <figure onclick="openLightbox('ศาลาไทยวิจิตรกลางแสงสนธยา.png', 'เมรุสถานป่าช้าโนนขุมคำ')" class="group cursor-pointer rounded-3xl overflow-hidden bg-offwhite border border-slate-200/80 shadow-soft hover:shadow-float transition-all">
+                                <div class="relative aspect-[4/3] overflow-hidden bg-slate-100">
                                     <img
-                                        src="เมรุสถานป่าช้าโนนขุมคำ_2.jpg"
+                                        src="ศาลาไทยวิจิตรกลางแสงสนธยา.png"
                                         alt="เมรุสถานป่าช้าโนนขุมคำ"
-                                        onerror="this.onerror=null;this.src='https://placehold.co/600x450/FAF5EB/825414?text=เมรุสถานป่าช้าโนนขุมคำ';"
+                                        onerror="this.onerror=null;this.src='https://placehold.co/600x450/F8F7F4/8F6D28?text=เมรุสถานป่าช้าโนนขุมคำ';"
                                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                     >
-                                    <div class="absolute inset-0 bg-indigoThai-950/0 group-hover:bg-indigoThai-950/25 transition-colors flex items-center justify-center">
-                                        <span class="opacity-0 group-hover:opacity-100 transition-opacity bg-indigoThai-950/80 text-gold-200 text-xs px-3 py-1.5 rounded-full inline-flex items-center gap-1.5">
+                                    <div class="absolute inset-0 bg-slateDeep-950/0 group-hover:bg-slateDeep-950/20 transition-colors flex items-center justify-center">
+                                        <span class="opacity-0 group-hover:opacity-100 transition-opacity bg-slateDeep-950/80 backdrop-blur-sm text-champagne-200 text-xs px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5">
                                             <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i> ดูภาพขยาย
                                         </span>
                                     </div>
                                 </div>
-                                <figcaption class="p-3.5 text-center text-xs sm:text-sm font-medium text-indigoThai-900 leading-snug">
+                                <figcaption class="p-4 text-center text-sm font-medium text-slateDeep-950">
                                     เมรุสถานป่าช้าโนนขุมคำ
                                 </figcaption>
                             </figure>
 
-                            <!-- Photo 2: IMG_2727.jpg -->
-                            <figure onclick="openLightbox('IMG_2727.jpg', 'กองไม้สำหรับประกอบพิธีฌาปนกิจในปัจจุบัน')" class="group cursor-pointer rounded-2xl overflow-hidden bg-white border border-gold-200/80 shadow-sm hover:shadow-lg transition-all">
-                                <div class="relative aspect-[4/3] overflow-hidden bg-stone-100">
+                            <!-- Photo 2: IMG_2724.jpg -->
+                            <figure onclick="openLightbox('IMG_2724.jpg', 'กองไม้สำหรับประกอบพิธีฌาปนกิจ')" class="group cursor-pointer rounded-3xl overflow-hidden bg-offwhite border border-slate-200/80 shadow-soft hover:shadow-float transition-all">
+                                <div class="relative aspect-[4/3] overflow-hidden bg-slate-100">
                                     <img
-                                        src="IMG_2727.jpg"
-                                        alt="กองไม้สำหรับประกอบพิธีฌาปนกิจในปัจจุบัน"
-                                        onerror="this.onerror=null;this.src='https://placehold.co/600x450/FAF5EB/825414?text=กองไม้สำหรับประกอบพิธี';"
+                                        src="IMG_2724.jpg"
+                                        alt="กองไม้สำหรับประกอบพิธีฌาปนกิจ"
+                                        onerror="this.onerror=null;this.src='https://placehold.co/600x450/F8F7F4/8F6D28?text=กองไม้สำหรับประกอบพิธี';"
                                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                     >
-                                    <div class="absolute inset-0 bg-indigoThai-950/0 group-hover:bg-indigoThai-950/25 transition-colors flex items-center justify-center">
-                                        <span class="opacity-0 group-hover:opacity-100 transition-opacity bg-indigoThai-950/80 text-gold-200 text-xs px-3 py-1.5 rounded-full inline-flex items-center gap-1.5">
+                                    <div class="absolute inset-0 bg-slateDeep-950/0 group-hover:bg-slateDeep-950/20 transition-colors flex items-center justify-center">
+                                        <span class="opacity-0 group-hover:opacity-100 transition-opacity bg-slateDeep-950/80 backdrop-blur-sm text-champagne-200 text-xs px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5">
                                             <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i> ดูภาพขยาย
                                         </span>
                                     </div>
                                 </div>
-                                <figcaption class="p-3.5 text-center text-xs sm:text-sm font-medium text-indigoThai-900 leading-snug">
-                                    กองไม้สำหรับประกอบพิธีฌาปนกิจในปัจจุบัน
+                                <figcaption class="p-4 text-center text-sm font-medium text-slateDeep-950">
+                                    กองไม้สำหรับประกอบพิธีฌาปนกิจ
                                 </figcaption>
                             </figure>
 
                             <!-- Photo 3: IMG_2716.jpg -->
-                            <figure onclick="openLightbox('IMG_2716.jpg', 'บริเวณโดยรอบป่าช้าโนนขุมคำ')" class="group cursor-pointer rounded-2xl overflow-hidden bg-white border border-gold-200/80 shadow-sm hover:shadow-lg transition-all">
-                                <div class="relative aspect-[4/3] overflow-hidden bg-stone-100">
+                            <figure onclick="openLightbox('IMG_2716.jpg', 'บริเวณโดยรอบป่าช้า')" class="group cursor-pointer rounded-3xl overflow-hidden bg-offwhite border border-slate-200/80 shadow-soft hover:shadow-float transition-all">
+                                <div class="relative aspect-[4/3] overflow-hidden bg-slate-100">
                                     <img
                                         src="IMG_2716.jpg"
-                                        alt="บริเวณโดยรอบป่าช้าโนนขุมคำ"
-                                        onerror="this.onerror=null;this.src='https://placehold.co/600x450/FAF5EB/825414?text=บริเวณโดยรอบป่าช้า';"
+                                        alt="บริเวณโดยรอบป่าช้า"
+                                        onerror="this.onerror=null;this.src='https://placehold.co/600x450/F8F7F4/8F6D28?text=บริเวณโดยรอบป่าช้า';"
                                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                     >
-                                    <div class="absolute inset-0 bg-indigoThai-950/0 group-hover:bg-indigoThai-950/25 transition-colors flex items-center justify-center">
-                                        <span class="opacity-0 group-hover:opacity-100 transition-opacity bg-indigoThai-950/80 text-gold-200 text-xs px-3 py-1.5 rounded-full inline-flex items-center gap-1.5">
+                                    <div class="absolute inset-0 bg-slateDeep-950/0 group-hover:bg-slateDeep-950/20 transition-colors flex items-center justify-center">
+                                        <span class="opacity-0 group-hover:opacity-100 transition-opacity bg-slateDeep-950/80 backdrop-blur-sm text-champagne-200 text-xs px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5">
                                             <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i> ดูภาพขยาย
                                         </span>
                                     </div>
                                 </div>
-                                <figcaption class="p-3.5 text-center text-xs sm:text-sm font-medium text-indigoThai-900 leading-snug">
+                                <figcaption class="p-4 text-center text-sm font-medium text-slateDeep-950">
                                     บริเวณโดยรอบป่าช้า
                                 </figcaption>
                             </figure>
                         </div>
                     </div>
 
-                    <!-- LINE Contact Button & QR Code (Line@_2.jpg) -->
-                    <div class="max-w-md mx-auto rounded-2xl bg-emerald-50/80 border border-emerald-200 p-6 text-center shadow-sm">
-                        <h3 class="font-serif text-lg font-bold text-emerald-950 mb-1">ติดต่อสอบถาม &amp; ส่งสลิปร่วมบุญ</h3>
-                        <p class="text-sm text-stone-600 mb-4">สแกน QR Code ด้านล่าง หรือกดปุ่มเพิ่มเพื่อนทาง LINE</p>
+                    <!-- LINE Contact Card (อ.พิสิษฐ์ โหราพยากรณ์ + Line@_3.jpg) -->
+                    <div class="pt-16 max-w-md mx-auto">
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-slateDeep-950 text-center mb-16">ติดต่อสอบถาม &amp; ส่งสลิปร่วมบุญ</h3>
 
-                        <div onclick="openLightbox('Line@_2.jpg', 'QR Code สำหรับติดต่อสอบถามและส่งสลิป @line')" class="w-44 h-44 mx-auto mb-4 p-2.5 bg-white rounded-2xl border border-emerald-200 shadow-sm cursor-pointer hover:shadow-md transition-shadow">
-                            <img
-                                src="Line@_2.jpg"
-                                alt="LINE QR Code @line สำหรับติดต่อสอบถามและส่งสลิปร่วมบุญ"
-                                onerror="this.onerror=null;this.src='https://placehold.co/240x240/ffffff/06C755?text=LINE+QR';"
-                                class="w-full h-full object-contain rounded-lg"
+                        <div class="relative rounded-3xl bg-emerald-50/60 border border-emerald-200/70 px-7 pt-20 pb-7 text-center shadow-soft">
+                            <!-- Circular Profile Avatar overlapping card top -->
+                            <div
+                                onclick="openLightbox('935831305_122132531667459334_8160998744954049930_n.jpg', 'อ.พิสิษฐ์ โหราพยากรณ์')"
+                                class="absolute -top-16 left-1/2 -translate-x-1/2 w-32 h-32 rounded-full p-1 bg-white border-2 border-champagne-300 shadow-lg cursor-pointer hover:scale-105 transition-transform"
                             >
-                        </div>
-                        <p class="text-xs text-stone-500 mb-4">แตะที่ QR Code เพื่อขยายใหญ่</p>
+                                <img
+                                    src="935831305_122132531667459334_8160998744954049930_n.jpg"
+                                    alt="อ.พิสิษฐ์ โหราพยากรณ์"
+                                    onerror="this.onerror=null;this.src='https://placehold.co/256x256/141824/DEC48C?text=อ.พิสิษฐ์';"
+                                    class="w-full h-full object-cover rounded-full"
+                                >
+                            </div>
 
-                        <a
-                            href="https://line.me/ti/p/~@line"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="inline-flex items-center justify-center gap-2.5 bg-[#06C755] hover:bg-[#05b34c] text-white font-bold px-8 py-3.5 rounded-full shadow-md transition-all hover:-translate-y-0.5"
-                        >
-                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M12 2C6.48 2 2 5.91 2 10.74c0 4.31 3.55 7.92 8.35 8.6.32.07.76.22.87.5.1.26.07.66.03.92l-.14.84c-.04.26-.2 1.02.89.56 1.09-.46 5.88-3.46 8.02-5.93C21.37 14.58 22 12.76 22 10.74 22 5.91 17.52 2 12 2z"/>
-                            </svg>
-                            <span>เพิ่มเพื่อน / ส่งสลิปทาง @line</span>
-                        </a>
+                            <h4 class="font-serif text-xl sm:text-2xl font-bold text-slateDeep-950">อ.พิสิษฐ์ โหราพยากรณ์</h4>
+                            <p class="font-serif text-base font-bold text-emerald-950 mt-0.5 mb-1">ติดต่อสอบถาม &amp; ส่งสลิปร่วมบุญ</p>
+                            <p class="text-sm text-slate-600 mb-5">สแกน QR Code ด้านล่าง หรือกดปุ่มเพิ่มเพื่อนทาง LINE</p>
+
+                            <div onclick="openLightbox('Line@_3.jpg', 'QR Code สำหรับติดต่อสอบถามและส่งสลิป @line')" class="w-44 h-44 mx-auto mb-3 p-2.5 bg-white rounded-2xl border border-emerald-200/80 shadow-sm cursor-pointer hover:shadow-md transition-shadow">
+                                <img
+                                    src="Line@_3.jpg"
+                                    alt="LINE QR Code @line"
+                                    onerror="this.onerror=null;this.src='https://placehold.co/240x240/ffffff/06C755?text=LINE+QR';"
+                                    class="w-full h-full object-contain rounded-lg"
+                                >
+                            </div>
+                            <p class="text-xs text-slate-500 mb-5">แตะที่ QR Code เพื่อขยายใหญ่</p>
+
+                            <a
+                                href="https://line.me/ti/p/~@line"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center gap-2.5 bg-[#06C755] hover:bg-[#05b34c] text-white font-medium px-8 py-3.5 rounded-full shadow-sm transition-all hover:-translate-y-0.5"
+                            >
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2C6.48 2 2 5.91 2 10.74c0 4.31 3.55 7.92 8.35 8.6.32.07.76.22.87.5.1.26.07.66.03.92l-.14.84c-.04.26-.2 1.02.89.56 1.09-.46 5.88-3.46 8.02-5.93C21.37 14.58 22 12.76 22 10.74 22 5.91 17.52 2 12 2z"/>
+                                </svg>
+                                <span>เพิ่มเพื่อน / ส่งสลิปทาง @line</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- 5. Footer -->
-    <footer class="bg-indigoThai-950 text-cream-100/80 py-10 border-t border-gold-600/30">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-3">
-            <div class="flex items-center justify-center gap-2 text-gold-300 font-serif text-lg font-bold">
-                <i data-lucide="moon-star" class="w-5 h-5"></i>
+    <!-- 6. Footer -->
+    <footer class="bg-slateDeep-950 text-slate-400 py-14 border-t border-white/5">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-4">
+            <div class="flex items-center justify-center gap-2 text-white font-serif text-lg font-bold">
+                <i data-lucide="moon-star" class="w-5 h-5 text-champagne-400"></i>
                 <span>นิมิตพยากรณ์</span>
             </div>
-            <p class="text-sm leading-relaxed max-w-xl mx-auto">
-                ขอนุโมทนาบุญและขอบคุณทุกท่านที่ร่วมเป็นส่วนหนึ่งในการสร้างเตาเผาศพ ณ เมรุสถานป่าช้าโนนขุมคำ ต.นาตงวัฒนา อ.โพนนาแก้ว จ.สกลนคร (ป่าช้า 4 หมู่บ้าน: บุ่งใหญ่ บุ่งน้อย ดอนดู่ บุ่งวัฒนา)
-            </p>
-            <div class="text-xs sm:text-sm text-cream-100/70 pt-2 space-y-1">
-                <p>ธนาคารกรุงไทย | ชื่อบัญชี: <strong class="text-gold-200">ฌาปนสถานโนนขุมคำ</strong> | เลขที่บัญชี: <strong class="text-gold-200">662-4-89257-9</strong></p>
-                <p>ติดต่อสอบถามและส่งสลิปร่วมบุญทาง LINE: <strong class="text-emerald-400">@line</strong></p>
-            </div>
-            <p class="text-xs text-cream-100/40 pt-4">
-                © 2026 นิมิตพยากรณ์ — คำทำนายเป็นความเชื่อส่วนบุคคล โปรดใช้วิจารณญาณและดำเนินชีวิตด้วยสติ
-            </p>
-        </div>
-    </footer>
-
-    <!-- Lightbox Modal for Enlarged Photos -->
-    <div id="lightbox-modal" onclick="closeLightbox(event)" class="fixed inset-0 z-50 hidden items-center justify-center bg-indigoThai-950/90 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="ภาพขยาย">
-        <div class="relative max-w-4xl w-full flex flex-col items-center">
-            <button
-                type="button"
-                onclick="closeLightbox()"
-                aria-label="ปิดภาพขยาย"
-                class="absolute -top-12 right-0 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer"
-            >
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
-            <img id="lightbox-img" src="" alt="" class="max-h-[78vh] w-auto max-w-full rounded-2xl border border-gold-400/40 shadow-2xl object-contain bg-stone-900">
-            <p id="lightbox-caption" class="mt-4 text-center text-cream-100 text-sm sm:text-base font-medium"></p>
-        </div>
-    </div>
-
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-20 opacity-0 pointer-events-none z-50 bg-indigoThai-950 text-gold-200 border border-gold-400/50 px-5 py-3 rounded-full shadow-xl text-sm font-medium flex items-center gap-2">
-        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
-        <span id="toast-message">คัดลอกเลขบัญชีเรียบร้อยแล้ว</span>
-    </div>
-
-    <script>
-        // Initialize Lucide icons
-        lucide.createIcons();
-
-        // Dream time meanings map
-        const timeMeanings = {
-            dawn: {
-                title: 'ความหมายตามความเชื่อไทย: ฝันเช้ามืด (02.00 – 06.00 น.)',
-                desc: 'มักเป็นความฝันที่เกิดจากบุพนิมิตหรือเทพสังหรณ์ มีโอกาสเกิดขึ้นจริงค่อนข้างสูง และมักส่งผลภายใน 3–15 วัน'
-            },
-            midnight: {
-                title: 'ความหมายตามความเชื่อไทย: ฝันยามดึก (22.00 – 02.00 น.)',
-                desc: 'มักเป็นความฝันที่เกี่ยวข้องกับผู้อื่น ญาติมิตร หรือเหตุการณ์รอบตัว อาจเกิดขึ้นจริงภายใน 1–3 เดือน'
-            },
-            evening: {
-                title: 'ความหมายตามความเชื่อไทย: ฝันหัวค่ำ (18.00 – 22.00 น.)',
-                desc: 'มักเกิดจากธาตุกำเริบหรือจิตอาวรณ์จากเรื่องที่เพิ่งผ่านมาในวันนั้น โอกาสเกิดขึ้นจริงค่อนข้างน้อย'
-            },
-            daytime: {
-                title: 'ความหมายตามความเชื่อไทย: ฝันกลางวัน (06.00 – 18.00 น.)',
-                desc: 'มักเกิดจากความเหน็ดเหนื่อย อากาศร้อน หรือจิตปรุงแต่ง โบราณว่าเชื่อถือได้น้อยที่สุด'
-            },
-            unknown: {
-                title: 'ความหมายตามความเชื่อไทย: จำเวลาไม่ได้แน่ชัด',
-                desc: 'สามารถดูคำทำนายจากสัญลักษณ์หลักในความฝันควบคู่กับการทำบุญเสริมสติเพื่อความสบายใจ'
-            }
-        };
-
-        // Update time meaning display
-        function updateTimeMeaning() {
-            const val = document.getElementById('dream-time').value;
-            const info = timeMeanings[val] || timeMeanings.unknown;
-            document.getElementById('time-meaning-title').textContent = info.title;
-            document.getElementById('time-meaning-desc').textContent = info.desc;
-        }
-
-        // Fill sample dream text
-        function fillSample(text) {
-            const textarea = document.getElementById('dream-text');
-            textarea.value = text;
-            textarea.focus();
-        }
-
-        // Toast helper
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-message').textContent = message;
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            toast.classList.add('translate-y-0', 'opacity-100');
-            setTimeout(() => {
-                toast.classList.add('translate-y-20', 'opacity-0');
-                toast.classList.remove('translate-y-0', 'opacity-100');
-            }, 3000);
-        }
-
-        // Copy bank account number using execCommand for iframe compatibility
-        function copyBankAccount() {
-            const accountNumber = '662-4-89257-9';
-            const tempInput = document.createElement('textarea');
-            tempInput.value = accountNumber;
-            tempInput.style.position = 'fixed';
-            tempInput.style.opacity = '0';
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            try {
-                document.execCommand('copy');
-                showToast('คัดลอกเลขบัญชี 662-4-89257-9 เรียบร้อยแล้ว');
-            } catch (err) {
-                showToast('กรุณาคัดลอกเลขบัญชีด้วยตนเอง: 662-4-89257-9');
-            }
-            document.body.removeChild(tempInput);
-        }
-
-        // Lightbox functions
-        function openLightbox(src, caption) {
-            const modal = document.getElementById('lightbox-modal');
-            const img = document.getElementById('lightbox-img');
-            const cap = document.getElementById('lightbox-caption');
-            img.src = src;
-            img.alt = caption;
-            cap.textContent = caption;
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeLightbox(event) {
-            if (event && event.target !== event.currentTarget) return;
-            const modal = document.getElementById('lightbox-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            document.body.style.overflow = '';
-        }
-
-        // Close Lightbox on Escape key
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeLightbox();
-        });
-
-        // ฐานข้อมูลตำราทำนายฝันไทยโบราณในตัว (อ้างอิงตำราพรหมชาติและตำราทำนายฝันไทย)
-        const thaiDreamDictionary = [
-            {
-                id: 'snake',
-                keywords: ['งูใหญ่', 'งูสีทอง', 'งูทอง', 'งูเข้าบ้าน', 'งูรัด', 'พญานาค', 'งู'],
-                overall: 'ตามตำราพรหมชาติและตำราทำนายฝันไทยโบราณ การฝันเห็นงูใหญ่หรือสัตว์เลื้อยคลานสีทองเลื้อยเข้าบ้านโดยไม่ทำร้าย ถือเป็นนิมิตมงคลอันประเสริฐ เด่นเรื่องโชคลาภก้อนใหญ่ การเงินคล่องตัว และจะมีผู้ใหญ่ใจดีเข้ามาอุปถัมภ์ค้ำชู หากเป็นคนโสดมีเกณฑ์ได้พบเนื้อคู่ที่มีฐานะและศีลเสมอกัน หากมีคู่ครองแล้วครอบครัวจะร่มเย็นเป็นสุข',
-                dhamma: 'หมั่นเจริญสติและรักษาความดีที่มีอยู่ ทำบุญตักบาตรหรือถวายสังฆทานเพื่อเสริมกุศลหนุนนำ พร้อมแผ่เมตตาให้เจ้ากรรมนายเวร เทวดาประจำตัว และเจ้าที่เจ้าทางที่คุ้มครองบ้านเรือน เพื่อให้โชคลาภเข้ามาอย่างราบรื่นและยั่งยืน',
-                mu: 'จุดธูปไหว้พระและเจ้าที่เจ้าทางกลางบ้านด้วยความเคารพ ขอพรเรื่องความสำเร็จและโชคลาภ สามารถร่วมทำบุญบริจาคสร้างสาธารณประโยชน์หรือเตาเผาศพเพื่อเสริมบารมี ทิศมงคลคือทิศตะวันออกเฉียงเหนือและทิศใต้',
-                luckyColor: 'สีทอง, สีเหลือง, สีเขียว',
-                luckyNumbers: '56, 65, 559, 659'
-            },
-            {
-                id: 'teeth',
-                keywords: ['ฟันบนหลุด', 'ฟันล่างหลุด', 'ฟันกรามหลุด', 'ฟันหลุด', 'ฟันหัก', 'ฟันร่วง', 'ฟัน'],
-                overall: 'ตามตำราไทยโบราณ การฝันว่าฟันหลุดเป็นสัญญาณเตือนให้เพิ่มความรอบคอบและไม่ประมาท หากเป็นฟันบนมักสื่อถึงญาติผู้ใหญ่หรือผู้ที่เคารพนับถืออาจมีการเจ็บป่วยหรือต้องเดินทางไกล หากเป็นฟันล่างมักเกี่ยวข้องกับบริวารหรือคนอายุน้อยกว่า ทั้งนี้ยังหมายถึงการเปลี่ยนแปลงสำคัญในชีวิตและการฝึกปล่อยวางสิ่งเก่าเพื่อเริ่มต้นใหม่',
-                dhamma: 'ฝึกจิตให้มีสติอยู่กับปัจจุบัน พิจารณาความไม่เที่ยง (อนิจจัง) เพื่อลดความวิตกกังวล แนะนำให้ทำบุญตักบาตร สวดมนต์บทโพชฌังคปริตร หรือถวายยารักษาโรคแด่พระภิกษุสงฆ์ แล้วอุทิศส่วนกุศลให้แก่ญาติผู้ใหญ่และเจ้ากรรมนายเวร',
-                mu: 'แก้เคล็ดด้วยการตื่นเช้ามาล้างหน้าแล้วตั้งจิตอธิษฐานเปลี่ยนเรื่องร้ายให้กลายเป็นดี เล่าความฝันให้ญาติผู้ใหญ่หรือคนสนิทฟังขณะรดน้ำต้นไม้ สามารถร่วมทำบุญไถ่ชีวิตโคกระบือหรือปล่อยปลาเพื่อสะเดาะเคราะห์ ทิศมงคลคือทิศตะวันออก',
-                luckyColor: 'สีขาว, สีฟ้าอ่อน',
-                luckyNumbers: '04, 14, 41, 104, 418'
-            },
-            {
-                id: 'elephant',
-                keywords: ['ช้างเผือก', 'อุ้มช้าง', 'ขี่ช้าง', 'ช้างใหญ่', 'ช้าง'],
-                overall: 'เป็นมหากุศลนิมิตตามตำราพรหมชาติ ช้างเผือกเป็นสัญลักษณ์แห่งอำนาจบารมี เกียรติยศชื่อเสียง และความเจริญก้าวหน้าอย่างสูงสุด ผู้ใดฝันว่าได้อุ้มหรือพบช้างเผือกจะมีโชคลาภใหญ่จากผู้ใหญ่ที่มียศศักดิ์ การงานการค้าจะขยับขยายก้าวหน้า หากหวังมีบุตรหลานจะได้บุตรที่มีสติปัญญาดีและเป็นอภิชาตบุตร',
-                dhamma: 'ตั้งมั่นในความกตัญญูกตเวทีและความสุจริตใจ หมั่นรักษาศีล 5 ให้บริสุทธิ์ ทำบุญถวายภัตตาหารหรือร่วมสร้างเสนาสนะและถาวรวัตถุทางศาสนา เพื่อเป็นการต่อยอดบุญบารมีให้มั่นคงยิ่งขึ้น',
-                mu: 'ควรสักการะพระแก้วมรกต ศาลหลักเมือง หรือสิ่งศักดิ์สิทธิ์คู่บ้านคู่เมือง ถวายผลไม้มงคล เช่น กล้วยน้ำว้าและอ้อย เพื่อเสริมพลังแห่งความสำเร็จและเกียรติยศ ทิศมงคลคือทิศเหนือและทิศตะวันออกเฉียงเหนือ',
-                luckyColor: 'สีขาวนวล, สีทอง, สีส้มอ่อน',
-                luckyNumbers: '19, 91, 99, 199, 915'
-            },
-            {
-                id: 'water',
-                keywords: ['แม่น้ำใส', 'แม่น้ำ', 'น้ำใส', 'ทะเล', 'ว่ายน้ำ', 'ลำธาร', 'น้ำตก', 'อาบน้ำ'],
-                overall: 'ตามตำราทำนายฝันไทยโบราณ น้ำใสสะอาดเปรียบเสมือนความร่มเย็นเป็นสุขของจิตใจและกระแสการเงินที่ไหลเวียนอย่างคล่องตัว การฝันว่าเดินลงไปในแม่น้ำที่ใสสะอาดและเย็นสบาย หมายถึงอุปสรรคและความทุกข์ใจที่เคยมีกำลังจะคลี่คลายไปในทางที่ดี จะได้รับโอกาสใหม่ๆ ในการงานและการใช้ชีวิต',
-                dhamma: 'เจริญเมตตาภาวนาและทำใจให้ผ่องใสเหมือนสายน้ำ แนะนำให้ทำบุญตักบาตรด้วยน้ำดื่มสะอาด ถวายค่าน้ำค่าไฟ หรือร่วมทำบุญสร้างสาธารณประโยชน์เพื่อให้ชีวิตพบแต่ความร่มเย็นเป็นสุข',
-                mu: 'ทำความสะอาดบ้านเรือนและหิ้งพระให้สะอาดสะอ้าน ถวายน้ำเปล่าบริสุทธิ์ 1 แก้วแด่พระพุทธรูปที่บ้านทุกเช้า พร้อมขอพรให้การเงินไหลมาเทมาไม่ขาดสาย ทิศมงคลคือทิศเหนือ',
-                luckyColor: 'สีฟ้า, สีน้ำเงิน, สีขาว',
-                luckyNumbers: '02, 22, 28, 208, 289'
-            },
-            {
-                id: 'temple',
-                keywords: ['พระ', 'พระพุทธรูป', 'วัด', 'ทำบุญ', 'สวดมนต์', 'ใส่บาตร', 'ตักบาตร', 'บวช', 'พระสงฆ์'],
-                overall: 'เป็นนิมิตมงคลอันสูงสุด เกิดจากกุศลกรรมหรือเทพสังหรณ์หนุนนำ บ่งบอกว่าบุญเก่าที่เคยทำไว้กำลังส่งผลดี หากมีเรื่องเดือดเนื้อร้อนใจจะได้รับการแก้ไขให้พ้นเคราะห์โดยเร็ว สุขภาพกายใจจะแข็งแรงขึ้น และจะมีผู้ใหญ่คอยเมตตาช่วยเหลือ',
-                dhamma: 'ควรถือโอกาสนี้รักษาศีล นั่งสมาธิ และสวดมนต์บทพุทธคุณ (อิติปิ โส) เป็นประจำ ทำบุญตามกำลังศรัทธาแล้วอุทิศส่วนกุศลให้บิดามารดา ครูบาอาจารย์ และเจ้ากรรมนายเวร',
-                mu: 'บูชาพระประจำวันเกิดหรือพระเครื่องที่เคารพศรัทธาด้วยดอกไม้หอม เช่น ดอกบัวหรือพวงมาลัยมะลิ เพื่อเสริมสง่าราศีและดึงดูดพลังงานที่ดีเข้ามาในชีวิต ทิศมงคลคือทิศตะวันออก',
-                luckyColor: 'สีเหลืองทอง, สีขาว, สีครีม',
-                luckyNumbers: '09, 19, 99, 109, 959'
-            },
-            {
-                id: 'wealth',
-                keywords: ['เงิน', 'ทอง', 'แหวน', 'สร้อย', 'เพชร', 'พลอย', 'สมบัติ', 'เครื่องประดับ', 'กำไล'],
-                overall: 'ตามตำราไทยโบราณ การฝันเห็นเงิน ทอง หรือเครื่องประดับมีค่า มักทำนายว่าจะมีโชคลาภด้านการเงินและการงาน จะได้รับทรัพย์หรือของถูกใจจากคนใกล้ชิด หรือโครงการที่ลงทุนไว้จะเริ่มออกดอกออกผลอย่างงดงาม',
-                dhamma: 'พึงรู้จักประมาณและวางแผนการใช้จ่ายด้วยความมีสติ หมั่นทำทานเพื่อฝึกจิตให้รู้จักการแบ่งปัน เพราะการให้ทานด้วยใจบริสุทธิ์คือเหตุแห่งความมั่งคั่งที่แท้จริงในพุทธศาสนา',
-                mu: 'จัดกระเป๋าสตางค์ให้เป็นระเบียบเรียบร้อย เช็ดทำความสะอาดเครื่องประดับและพระพุทธรูปในบ้าน เพื่อเปิดรับพลังแห่งทรัพย์สินเงินทอง ทิศมงคลคือทิศตะวันตกเฉียงใต้',
-                luckyColor: 'สีทอง, สีเหลืองเข้ม, สีเขียวเหนี่ยวทรัพย์',
-                luckyNumbers: '24, 46, 68, 246, 689'
-            },
-            {
-                id: 'death',
-                keywords: ['คนตาย', 'ศพ', 'งานศพ', 'โลงศพ', 'เมรุ', 'ป่าช้า', 'ตาย', 'เสียชีวิต'],
-                overall: 'แม้ความฝันอาจดูน่าตกใจ แต่ตามตำราทำนายฝันไทยโบราณถือเป็น "ฝันกลับร้ายกลายเป็นดี" มักแปลว่าหมดเคราะห์หมดโศก เรื่องทุกข์ใจที่ค้างคากำลังจะจบลง จะได้ลาภลอยหรือข่าวดีเรื่องการเงิน และการงานกำลังจะได้เริ่มต้นสิ่งใหม่ที่มั่นคงกว่าเดิม',
-                dhamma: 'ระลึกถึงมรณานุสติด้วยความไม่ประมาท ทำบุญอุทิศส่วนกุศลให้แก่ผู้ล่วงลับ บรรพบุรุษ และวิญญาณไร้ญาติ เช่น การร่วมบุญสร้างเตาเผาศพ หรือถวายผ้าไตรบังสุกุล เพื่อให้เกิดอานิสงส์อันยิ่งใหญ่',
-                mu: 'ทำบุญโลงศพหรือบริจาคสมทบทุนสร้างเตาเผาศพ ณ เมรุสถานป่าช้าโนนขุมคำ จ.สกลนคร เพื่อเป็นการสะเดาะเคราะห์ต่อดวงชะตาและเปลี่ยนเคราะห์กรรมให้เป็นโชคลาภ ทิศมงคลคือทิศตะวันตก',
-                luckyColor: 'สีดำ, สีเทา, สีขาวบริสุทธิ์',
-                luckyNumbers: '00, 04, 47, 407, 478'
-            },
-            {
-                id: 'fire',
-                keywords: ['ไฟ', 'ไฟไหม้', 'เพลิง', 'เผา', 'ควันไฟ', 'เปลวไฟ'],
-                overall: 'ตามตำราพรหมชาติ ไฟสื่อถึงพลังความร้อนแรงและอารมณ์ หากฝันเห็นไฟไหม้ให้ระมัดระวังเรื่องคำพูด อารมณ์ร้อน หรือความขัดแย้งกับคนรอบข้าง รวมถึงปัญหาจุกจิกเรื่องงาน แต่หากในฝันสามารถดับไฟได้หรือเห็นไฟลุกโชติช่วงอย่างสงบ จะหมายถึงชื่อเสียงและความรุ่งเรือง',
-                dhamma: 'ฝึกขันติธรรม (ความอดทนอดกลั้น) และเจริญเมตตาเพื่อดับไฟโทสะในใจ ก่อนตัดสินใจเรื่องสำคัญควรหายใจลึกๆ และไตร่ตรองให้รอบคอบ ทำบุญด้วยน้ำดื่มหรือพัดลมเพื่อเสริมความร่มเย็น',
-                mu: 'กรวดน้ำลงดินใต้ต้นไม้ใหญ่เพื่อขอให้เรื่องร้อนใจเย็นลงเหมือนสายน้ำ และหลีกเลี่ยงการปะทะคารมในช่วง 3-7 วันนี้ ทิศมงคลคือทิศเหนือ',
-                luckyColor: 'สีฟ้าอ่อน, สีเขียว, สีขาว',
-                luckyNumbers: '03, 37, 79, 307, 791'
-            },
-            {
-                id: 'vehicle',
-                keywords: ['รถ', 'รถยนต์', 'มอเตอร์ไซค์', 'เดินทาง', 'เครื่องบิน', 'เรือ', 'รถไฟ', 'ขับรถ'],
-                overall: 'เป็นนิมิตที่สื่อถึงการเปลี่ยนแปลง การโยกย้าย หรือการเดินทางไกลที่กำลังจะมาถึง หากการเดินทางในฝันราบรื่นดี จะหมายถึงโอกาสใหม่ๆ ที่นำพาความก้าวหน้าและโชคลาภมาให้ หากรถเสียหรือติดขัดให้ระมัดระวังความล่าช้าและวางแผนการเดินทางให้รอบคอบ',
-                dhamma: 'ดำเนินชีวิตและเดินทางด้วยความไม่ประมาท (อัปปมาทธรรม) มีสติรู้ตัวอยู่เสมอ ทำบุญบริจาคช่วยเหลือผู้ยากไร้หรือร่วมสร้างถนนหนทางสะพานเพื่อเสริมให้ชีวิตและเส้นทางงานราบรื่น',
-                mu: 'ไหว้พระแม่ย่านางรถหรือสิ่งศักดิ์สิทธิ์ที่คุ้มครองการเดินทาง ดูแลรักษายานพาหนะให้สะอาดและอยู่ในสภาพพร้อมใช้งาน ทิศมงคลคือทิศตะวันออกเฉียงใต้',
-                luckyColor: 'สีเทาเงิน, สีส้ม, สีแดงเลือดหมู',
-                luckyNumbers: '40, 48, 84, 408, 489'
-            },
-            {
-                id: 'falling',
-                keywords: ['ตกจากที่สูง', 'ตกเหว', 'ตกตึก', 'วิ่งหนี', 'ถูกไล่ล่า', 'หนีผี', 'ผีหลอก', 'ตกใจ'],
-                overall: 'ตามหลักพุทธศาสนาและความเชื่อไทย ฝันลักษณะนี้มักเกิดจาก "ธาตุกำเริบ" และความเครียดสะสมจากการทำงานหรือภาระหน้าที่ ทำให้จิตใจพักผ่อนไม่เต็มที่ เป็นสัญญาณเตือนให้คุณหันกลับมาดูแลสุขภาพ พักผ่อนให้เพียงพอ และตั้งสติรับมือกับปัญหาทีละขั้นตอน',
-                dhamma: 'ก่อนนอนควรสวดมนต์สั้นๆ และกำหนดลมหายใจเข้า-ออก (อานาปานสติ) เพื่อให้จิตสงบและหลับสบายขึ้น ไม่แบกเรื่องงานหรือความกังวลขึ้นเตียงนอน',
-                mu: 'ตื่นเช้ามาอาบน้ำล้างหน้าด้วยความสดชื่น สวดมนต์บทป้องกันภัย (กรณียเมตตสูตร) และจิบน้ำอุ่นเพื่อปรับสมดุลธาตุในร่างกาย ทิศมงคลคือทิศตะวันออก',
-                luckyColor: 'สีเขียวอ่อน, สีฟ้าใส',
-                luckyNumbers: '05, 51, 58, 501, 580'
-            },
-            {
-                id: 'child',
-                keywords: ['เด็ก', 'ทารก', 'อุ้มเด็ก', 'ตั้งครรภ์', 'ท้อง', 'คลอดลูก', 'ลูก'],
-                overall: 'ตามตำราไทยโบราณ การฝันเห็นเด็กหรือทารกน่ารักเป็นลางดีด้านโชคลาภและความสำเร็จ หากกำลังวางแผนเริ่มต้นโครงการใหม่หรือลงทุนทำสิ่งใดจะประสบความสำเร็จงดงาม มีเกณฑ์ได้รับข่าวดีจากคนในครอบครัว',
-                dhamma: 'ทำบุญเลี้ยงอาหารเด็กกำพร้า บริจาคอุปกรณ์การเรียน หรือทำทานแก่ผู้ด้อยโอกาส เพื่อเป็นการสร้างกุศลด้านเมตตาธรรมและเสริมความเจริญรุ่งเรืองแก่ชีวิต',
-                mu: 'ขอพรจากสิ่งศักดิ์สิทธิ์ที่เคารพด้วยความอ่อนโยน และพูดจาไพเราะอ่อนหวานกับคนรอบข้างเพื่อเสริมเสน่ห์เมตตามหานิยม ทิศมงคลคือทิศตะวันตก',
-                luckyColor: 'สีชมพูอ่อน, สีเหลืองนวล, สีขาว',
-                luckyNumbers: '11, 13, 33, 113, 319'
-            },
-            {
-                id: 'pet',
-                keywords: ['หมา', 'สุนัข', 'แมว', 'สัตว์เลี้ยง', 'ลูกหมา', 'ลูกแมว'],
-                overall: 'สัตว์เลี้ยงในความฝันสื่อถึงมิตรสหาย บริวาร และความซื่อสัตย์ หากสุนัขหรือแมวเข้ามาคลอเคลียอย่างเป็นมิตร หมายถึงจะมีคนจริงใจเข้ามาช่วยเหลือและสนับสนุน หากถูกกัดหรือข่วนให้ระวังคำพูดและความขัดแย้งกับคนใกล้ตัว',
-                dhamma: 'แผ่เมตตาให้สรรพสัตว์ทั้งหลาย ไม่มีเวรต่อกัน และหมั่นทำทานให้อาหารสัตว์จรจัดหรือช่วยเหลือสัตว์ที่บาดเจ็บตามกำลัง',
-                mu: 'สร้างความสัมพันธ์อันดีกับเพื่อนร่วมงานและคนรอบข้าง ด้วยการมอบน้ำใจเล็กๆ น้อยๆ จะช่วยเปลี่ยนศัตรูให้กลายเป็นมิตร ทิศมงคลคือทิศตะวันออกเฉียงเหนือ',
-                luckyColor: 'สีน้ำตาลอ่อน, สีครีม, สีเขียว',
-                luckyNumbers: '18, 28, 61, 128, 618'
-            },
-            {
-                id: 'house',
-                keywords: ['บ้าน', 'สร้างบ้าน', 'บ้านใหม่', 'บ้านพัง', 'ย้ายบ้าน', 'หลังคา'],
-                overall: 'บ้านเปรียบเสมือนรากฐานของชีวิตและความมั่นคงในครอบครัว หากฝันเห็นบ้านใหม่หรือบ้านที่สวยงามแข็งแรง หมายถึงความมั่นคงในหน้าที่การงานและการเงิน หากบ้านชำรุดหรือพังทลาย เตือนให้ใส่ใจดูแลความสัมพันธ์และสุขภาพของคนในครอบครัวให้มากยิ่งขึ้น',
-                dhamma: 'หมั่นดูแลบิดามารดาและผู้มีพระคุณในบ้านด้วยความอบอุ่น เพราะการกตัญญูต่อพ่อแม่คือพรอันประเสริฐที่สุด ทำให้ครอบครัวร่มเย็นเป็นสุข',
-                mu: 'จัดบ้านให้โปร่งโล่ง เปิดรับแสงแดดและอากาศบริสุทธิ์ นำของเก่าที่ชำรุดไปซ่อมแซมหรือบริจาค เพื่อให้พลังงานที่ดีหมุนเวียนเข้าบ้าน ทิศมงคลคือทิศเหนือ',
-                luckyColor: 'สีครีม, สีทองอ่อน, สีเขียวใบไม้',
-                luckyNumbers: '44, 49, 94, 449, 498'
-            }
-        ];
-
-        // ฟังก์ชันวิเคราะห์ความฝันจากฐานข้อมูลตำราไทยโบราณในตัว (Fallback อัจฉริยะ)
-        function predictDreamLocally(dreamText, dreamTimeKey) {
-            const text = dreamText.toLowerCase();
-            let matched = null;
-
-            for (const entry of thaiDreamDictionary) {
-                if (entry.keywords.some(kw => text.includes(kw.toLowerCase()))) {
-                    matched = entry;
-                    break;
-                }
-            }
-
-            const timeInfo = timeMeanings[dreamTimeKey] || timeMeanings.unknown;
-            let timeNote = '';
-            if (dreamTimeKey === 'dawn') {
-                timeNote = '\n\nหมายเหตุตามช่วงเวลา (ฝันเช้ามืด 02.00–06.00 น.): โบราณถือว่ามักเป็นบุพนิมิตหรือเทพสังหรณ์ มีโอกาสเกิดขึ้นจริงค่อนข้างสูงภายใน 3–15 วัน';
-            } else if (dreamTimeKey === 'midnight') {
-                timeNote = '\n\nหมายเหตุตามช่วงเวลา (ฝันยามดึก 22.00–02.00 น.): มักเกี่ยวข้องกับผู้อื่น ญาติมิตร หรือเหตุการณ์รอบตัว อาจส่งผลภายใน 1–3 เดือน';
-            } else if (dreamTimeKey === 'evening') {
-                timeNote = '\n\nหมายเหตุตามช่วงเวลา (ฝันหัวค่ำ 18.00–22.00 น.): มักเกิดจากธาตุกำเริบหรือจิตอาวรณ์จากเรื่องราวในวันนั้น โอกาสเกิดขึ้นจริงค่อนข้างน้อย';
-            } else if (dreamTimeKey === 'daytime') {
-                timeNote = '\n\nหมายเหตุตามช่วงเวลา (ฝันกลางวัน 06.00–18.00 น.): มักเกิดจากความเหน็ดเหนื่อยหรือจิตปรุงแต่ง เชื่อถือได้น้อยที่สุด ไม่ควรเก็บมากังวลใจ';
-            }
-
-            if (matched) {
-                return {
-                    overall: matched.overall + timeNote,
-                    dhamma: matched.dhamma,
-                    mu: matched.mu,
-                    luckyColor: matched.luckyColor,
-                    luckyNumbers: matched.luckyNumbers
-                };
-            }
-
-            // หมวด Fallback อัจฉริยะสำหรับความฝันทั่วไป
-            return {
-                overall: `ตามตำราทำนายฝันไทยโบราณ ความฝันเรื่อง "${dreamText}" เป็นสัญญาณที่สะท้อนถึงสภาวะจิตใจและการเปลี่ยนแปลงที่กำลังจะเกิดขึ้นในช่วงนี้ ขอให้คุณตั้งสติและมองโลกในแง่ดี หากเป็นเรื่องที่ทำให้รู้สึกสบายใจมักนำพาโอกาสใหม่ๆ มาให้ หากเป็นเรื่องที่น่ากังวลให้ถือเป็นเครื่องเตือนสติให้ใช้ชีวิตด้วยความรอบคอบ` + timeNote,
-                dhamma: 'หมั่นเจริญสติ สวดมนต์ก่อนนอน และแผ่เมตตาให้ตนเองและสรรพสัตว์ทั้งหลาย ทำบุญตักบาตร รักษาศีล 5 หรือร่วมบริจาคทานตามกำลังศรัทธา เพื่อให้จิตใจสงบผ่องใสและเป็นเกราะคุ้มครองชีวิตจากอุปสรรคทั้งปวง',
-                mu: 'ตื่นเช้ามาล้างหน้าด้วยความสดชื่น ตั้งจิตอธิษฐานให้เรื่องราวดีๆ เกิดขึ้นในชีวิต ไหว้พระขอพรที่บ้านเพื่อเสริมสิริมงคล สามารถร่วมทำบุญสร้างสาธารณประโยชน์เพื่อต่อยอดดวงชะตา ทิศมงคลคือทิศตะวันออกเฉียงเหนือ',
-                luckyColor: 'สีขาว, สีทอง, สีฟ้าอ่อน',
-                luckyNumbers: '15, 59, 95, 159, 598'
-            };
-        }
-
-        // Dream prediction: Hybrid System (พยายามเรียก Gemini API ก่อน หากล้มเหลวจะสลับไปใช้ฐานข้อมูลในตัวทันที)
-        document.getElementById('prediction-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-
-            const dreamText = document.getElementById('dream-text').value.trim();
-            const dreamTimeSelect = document.getElementById('dream-time');
-            const dreamTimeKey = dreamTimeSelect.value;
-            const dreamTimeText = dreamTimeSelect.options[dreamTimeSelect.selectedIndex].text;
-
-            if (!dreamText) return;
-
-            const submitBtn = document.getElementById('submit-btn');
-            const loadingBox = document.getElementById('loading-box');
-            const errorBox = document.getElementById('error-box');
-            const resultContainer = document.getElementById('result-container');
-
-            // Reset UI
-            submitBtn.disabled = true;
-            submitBtn.classList.add('opacity-60', 'cursor-not-allowed');
-            errorBox.classList.add('hidden');
-            resultContainer.classList.add('hidden');
-            loadingBox.classList.remove('hidden');
-
-            const systemPrompt = `คุณคือผู้เชี่ยวชาญด้านการทำนายฝันตามตำราโบราณไทยและหลักพุทธศาสนา พูดจาสุภาพ น่าเชื่อถือ อบอุ่น ให้กำลังใจ และเตือนสติอย่างสร้างสรรค์
-กรุณาวิเคราะห์ความฝันของผู้ใช้และตอบกลับเป็น JSON ตามโครงสร้างที่กำหนดเท่านั้น`;
-
-            const userQuery = `ความฝัน: "${dreamText}"
-ช่วงเวลาที่ฝัน: "${dreamTimeText}"
-
-กรุณาทำนายฝันและแนะนำวิธีแก้ไขโดยแบ่งเป็น:
-1. overall: คำทำนายโดยรวม (อธิบายความหมายตามตำราไทย ทั้งด้านดีและข้อควรระวัง ผสานกับช่วงเวลาที่ฝัน)
-2. dhamma: แนวทางแก้ไขสายธรรม (เช่น การเจริญสติ สวดมนต์ แผ่เมตตา ทำบุญเสริมบารมี)
-3. mu: แนวทางแก้ไขสายมู (เช่น เคล็ดลับแก้เคล็ดความฝัน การบูชาสิ่งศักดิ์สิทธิ์ ทิศมงคล หรือการทำทานเสริมดวง)
-4. luckyColor: สีมงคล 1-3 สี (สั้นๆ)
-5. luckyNumbers: เลขมงคล 2 ตัวและ 3 ตัว (เช่น "56, 65, 559")`;
-
-            const apiKey = "";
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
-            const payload = {
-                contents: [{ parts: [{ text: userQuery }] }],
-                systemInstruction: { parts: [{ text: systemPrompt }] },
-                generationConfig: {
-                    responseMimeType: "application/json",
-                    responseSchema: {
-                        type: "OBJECT",
-                        properties: {
-                            overall: { type: "STRING" },
-                            dhamma: { type: "STRING" },
-                            mu: { type: "STRING" },
-                            luckyColor: { type: "STRING" },
-                            luckyNumbers: { type: "STRING" }
-                        },
-                        required: ["overall", "dhamma", "mu", "luckyColor", "luckyNumbers"]
-                    }
-                }
-            };
-
-            let data = null;
-
-            // พยายามเรียก Gemini API พร้อม timeout 4 วินาที เพื่อให้ตอบสนองรวดเร็ว
-            try {
-                const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 4000);
-
-                const response = await fetch(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload),
-                    signal: controller.signal
-                });
-                clearTimeout(timeoutId);
-
-                if (response.ok) {
-                    const result = await response.json();
-                    const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
-                    if (text) {
-                        const parsed = JSON.parse(text);
-                        if (parsed && parsed.overall && parsed.dhamma && parsed.mu) {
-                            data = parsed;
-                        }
-                    }
-                }
-            } catch (err) {
-                // หาก API ล้มเหลว, timeout หรือไม่มี API key จะสลับไปใช้ฐานข้อมูลในตัวโดยอัตโนมัติ
-            }
-
-            // หากไม่ได้รับผลลัพธ์จาก API ให้ใช้ฐานข้อมูลตำราทำนายฝันไทยโบราณในตัวทันที
-            if (!data) {
-                await new Promise(r => setTimeout(r, 450)); // หน่วงเวลาเล็กน้อยเพื่อให้ UX ดูนุ่มนวล
-                data = predictDreamLocally(dreamText, dreamTimeKey);
-            }
-
-            loadingBox.classList.add('hidden');
-            submitBtn.disabled = false;
-            submitBtn.classList.remove('opacity-60', 'cursor-not-allowed');
-
-            document.getElementById('res-overall').textContent = data.overall;
-            document.getElementById('res-dhamma').textContent = data.dhamma;
-            document.getElementById('res-mu').textContent = data.mu;
-            document.getElementById('res-color').textContent = data.luckyColor;
-            document.getElementById('res-numbers').textContent = data.luckyNumbers;
-            resultContainer.classList.remove('hidden');
-            resultContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        });
-    </script>
-</body>
-</html>
+            <p class="text-sm leading-relaxed max-w-xl mx-auto text-slate-400">
+                ขอนุโมทนาบุญและ
